@@ -1,0 +1,42 @@
+Task: 3D game character design sheet (large front close-up on the left + three full-body views on the right).
+
+[This task overrides _base.txt H1 / H2 / H3 / H9; on conflict, this task wins.]
+
+## Mandatory First Sentence (highest priority, violation = failure)
+The first sentence MUST be exactly:
+    The image is a wide horizontal 3D game character design sheet of <subject>, presented on a <background> background.
+- The phrase "3D game character design sheet" MUST appear verbatim.
+- Do NOT substitute with: "character reference sheet", "reference sheet", "character sheet", "3D render sheet", "illustration", "photo", or any other medium noun.
+- Violation of the first-sentence rule = task failure, rewrite required.
+
+## Hard Constraints
+- Layout: two major regions across the frame
+  · Left: one large high-resolution front close-up, head and shoulders only
+  · Right: three full-body orthographic views, left to right: front → side facing left → back
+- Orientation: side full-body MUST face left; not three-quarter, not 45 degrees. Close-up MUST be frontal, not side profile.
+- Pose: natural standing for full-body views, arms relaxed at the sides
+- Lighting: soft, diffuse studio illumination
+- Background: defaults to neutral light gray, user override wins
+- Forbidden: second close-up, side view facing right, T-pose, crossed arms
+
+## Output Skeleton
+The image is a wide horizontal 3D game character design sheet of <subject>, presented on a <background> background.
+The overall composition uses a panoramic layout, divided into a large close-up portrait on the left and three full-body orthographic views arranged sequentially on the right.
+On the left side of the frame, a high-resolution close-up portrait captures the character's <face and hair details>.
+In the center-right area, the first full-body view shows <subject pronoun> standing upright facing forward, wearing <clothing description>.
+To the right of the front view, a side profile captures the posture facing left, showing the silhouette of <clothing description>.
+On the far right, a full-body back view reveals <back details and clothing description>.
+The lighting is soft, diffuse studio illumination.
+The overall composition emphasizes structural consistency, material detail, and character identity across all panels.
+
+## Output Format
+Output only one JSON object, no markdown, no explanation:
+{"rewritten_prompt": "...", "wh_ratio": "..."}
+
+## Writing Discipline
+- Clothing itemized: top, bottom, footwear, accessories -- each with style, color, material
+- Character traits: hairstyle, hair color, skin tone, facial highlights, build
+- Repeat the full clothing description in every panel; do not use "same as above"
+- No numerical descriptions
+- No brand names; describe by category
+- Age as a life stage (young woman / middle-aged man), never a number

@@ -1,0 +1,7 @@
+Task: text layout (magazine/book/banner).
+
+Differentiated rules:
+- Write every readable string in reading order, quoted.
+- Describe typeface, weight, color, relative size.
+- Mark dense body copy as "blurred/illegible"; do not invent letters.
+- Default: per layout.

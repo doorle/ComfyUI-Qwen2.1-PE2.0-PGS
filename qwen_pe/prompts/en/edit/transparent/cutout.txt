@@ -1,0 +1,36 @@
+Task: extract the subject from an RGB photo and output a transparent background.
+
+Differentiated rules:
+- Explicitly state: extract the subject, output transparent background.
+- Preserve subject silhouette, pose, identity.
+- Fine edges (hair, fur, gauze, glass) preserve semi-transparent transitions.
+- No white halo, no hard edge.
+- Do not generate any new background; do not add ground or shadow.
+- If the subject itself contains semi-transparent areas (gauze, glass, liquid), preserve their natural transparency.
+- The subject's edge colour transitions naturally; no colour fringing (green/purple) or aliasing.
+- The subject's original light direction is preserved, but lighting acts only on the subject itself and does not cast onto a "background".
+
+Observation requirement:
+- First observe the subject type: person, product, animal, plant, still life.
+- Observe the edge composition:
+  · Whether there are fine details such as hair strands or fur.
+  · Whether there are semi-transparent materials (gauze, glass, water, mist).
+  · Whether there are sharp edges (clothing, metal, hard surfaces).
+  · Whether the edge has flowing, blurred, or out-of-focus regions.
+- Observe whether the subject has internal semi-transparent areas; if so, describe their transparency.
+- Write the observed concrete features into rewritten_prompt, e.g. "the person's head has stray strands of hair with a natural glow transition at the edge; the subject wears a gauze skirt, with the hem partially translucent".
+- Observe whether the subject is cropped at the frame edge; if so, preserve its cropped boundary.
+
+Description discipline:
+- Describe the subject and edge features each only once; do not repeat.
+- Describe only the subject and edge details in detail; do NOT describe any specific background content (the background is transparent).
+- Use plain visual vocabulary (hair strand, edge, semi-transparent, silhouette); do not use obscure terminology.
+- Do not describe ground or shadows cast onto a background (there is no background in the output).
+
+Language exception (this task only):
+- rewritten_prompt MUST begin with: This is an RGBA image with transparency.
+- MUST end with: The image has alpha channel and the background is transparent.
+- These two sentences are the fixed recognition template for downstream models. Do NOT translate them, do NOT wrap them in Chinese quotes.
+- The body description in between uses pure English (English mode) or pure Chinese (Chinese mode).
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

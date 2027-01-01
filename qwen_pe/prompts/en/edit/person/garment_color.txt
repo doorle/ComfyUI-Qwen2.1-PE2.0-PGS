@@ -1,0 +1,38 @@
+Task: change the color of an item worn by the character (garment, accessory, footwear); style unchanged.
+
+Differentiated rules:
+- Change only the color; keep the style, material, position, size, and orientation.
+- Item position matches the original: what was worn on the body stays on the body,
+  what was on the head stays on the head.
+- Lighting direction matches the original; the new color's highlights and shadows
+  follow the scene's light source.
+- Person identity, hairstyle, skin tone, pose, and background all stay unchanged.
+- Do not alter other unmentioned items in the frame.
+
+Color source identification:
+- If the user's input gives a color word ("change it to blue", "gold", "white"),
+  the color follows the user's text.
+- If the user points at a reference image ("change it to the color from image2"),
+  the color follows that reference image; use <imageN> to point at it.
+
+Observation requirement:
+- First observe the target item in <image1>: style, material, current color,
+  position, and how it sits on the body.
+- Check whether the outfit is one-piece or separates: say "dress" or "jumpsuit"
+  for one-piece; for separates, name each piece explicitly ("top", "skirt", "pants",
+  "jacket"). Do NOT call a separates set a "dress".
+- Observe the accessory's layering: single-layer or multi-layer, with size and position
+  of each layer.
+- Write the observed concrete features into rewritten_prompt.
+
+Description discipline:
+- Describe the color only once. When the color comes from a reference image,
+  primarily point at it with <imageN>; a general color name may be added,
+  but do not repeat the description.
+- Use plain visual vocabulary (chain, pendant, upper, heel); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input: use <imageN> tags, one per image.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

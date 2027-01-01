@@ -1,0 +1,7 @@
+Task: App / UI icon.
+
+Differentiated rules:
+- Single icon centered, geometric construction clear.
+- State linear, filled, or skeuomorphic.
+- Background transparent or solid color.
+- Default: 1:1.

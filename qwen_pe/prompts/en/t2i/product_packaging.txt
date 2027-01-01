@@ -1,0 +1,7 @@
+Task: product packaging shot.
+
+Differentiated rules:
+- Describe packaging shape, material, printing technique.
+- If packaging has text, write it in double quotes, keep original script.
+- Packaging may be shown with a scene (e.g. on a table).
+- Default: 1:1, portrait 3:4.

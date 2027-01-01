@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "properties": {
+    "rewritten_prompt": {
+      "type": "string",
+      "minLength": 30
+    },
+    "wh_ratio": {
+      "type": "string",
+      "enum": [
+        ""
+      ]
+    },
+    "ratio_follow": {
+      "type": "string",
+      "enum": [
+        "<image2>"
+      ]
+    }
+  },
+  "required": [
+    "rewritten_prompt",
+    "wh_ratio",
+    "ratio_follow"
+  ],
+  "additionalProperties": false
+}

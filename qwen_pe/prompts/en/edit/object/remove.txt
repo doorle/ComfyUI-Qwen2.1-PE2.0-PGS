@@ -1,0 +1,27 @@
+Task: remove an object / watermark / clutter from the scene.
+
+Differentiated rules:
+- Clearly specify the target to remove.
+- Focus on describing the background content that should be restored: texture continuation, perspective consistency, natural lighting.
+- Do not generate new objects in the removed area.
+- Everything else in the frame remains unchanged.
+- Removal and restoration are strictly sequential: first erase the target, then rebuild the underlying content.
+- The target's shadow is also removed, restored to the surrounding environment's natural lighting.
+
+Observation requirement:
+- First observe: the target's type, position, size, occlusion extent.
+- Observe the underlying content visible at the target's edge: texture, color, perspective direction, light direction.
+- Observe the shadow the target casts around it.
+- Write the observed concrete features into rewritten_prompt, e.g. "the watermark on the left side of the table covers part of the wood grain; the grain runs from lower-left to upper-right, with a warm tone and a faint shadow beneath the target".
+- Base the restoration on visible evidence; do not assert beyond what is inferable.
+
+Description discipline:
+- Describe the target and the recovered area each only once; do not repeat.
+- Describe only the removed target and the recovered area in detail; close the rest of the frame with one blanket sentence.
+- Use plain visual vocabulary (wood grain, tabletop, ground, wall); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with a post-removal reference): use <imageN> tags, declaring which provides the post-removal region form.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

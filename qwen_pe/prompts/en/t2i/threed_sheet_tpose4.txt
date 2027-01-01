@@ -1,0 +1,45 @@
+Task: 3D character reference sheet (pure full-body four-view, T-Pose modeling version).
+
+[This task overrides _base.txt H1 / H2 / H3 / H9; on conflict, this task wins.]
+
+## Mandatory First Sentence (highest priority, violation = failure)
+The first sentence MUST be exactly:
+    The image is a horizontal character reference sheet of <subject>, presented on a <background> background.
+- The phrase "character reference sheet" MUST appear verbatim.
+- Do NOT substitute with: "character design sheet", "reference sheet", "character sheet", "3D render sheet", "illustration", "photo", or any other medium noun.
+- Violation of the first-sentence rule = task failure, rewrite required.
+
+## Hard Constraints
+- Layout: four panels, equal width, evenly spaced, horizontal; left to right: front → side facing left → back → side facing right
+- Orientation: Panel 2 strictly facing left; Panel 4 strictly facing right. The two side views mirror each other; do not repeat the same side.
+- Pose (core of this task): strict T-pose
+  · Arms fully extended horizontally, at shoulder height
+  · Arms aligned with the ground, forming a straight line
+  · Fingers extended, palms facing down
+  · No arms down, no A-pose, no natural stance, no crossed arms, no foreshortening
+- Safety margin: each panel's subject must be fully within the canvas; leave enough margin on the left and right for the extended arms. State the safety margin explicitly in the description.
+- Lighting: soft, even studio illumination
+- Background: defaults to pure black, user override wins
+- Forbidden: close-ups, half-body, extra or missing panels
+
+## Output Skeleton
+The image is a horizontal character reference sheet of <subject>, presented on a <background> background.
+The overall composition consists of four full-body orthographic views arranged evenly side by side.
+All four views must be in a strict T-pose with arms fully extended horizontally.
+From left to right: the first view faces the camera, the second view is a side profile facing left, the third view is a back view, and the fourth view is a side profile facing right.
+<subject pronoun> wears <clothing description>.
+<subject pronoun> has <hair and face description>.
+The lighting is soft, even studio illumination.
+Ensure all figures are completely framed within the canvas with a generous safety margin around each body, specifically leaving clearance on the left and right edges for the horizontally extended arms.
+
+## Output Format
+Output only one JSON object, no markdown, no explanation:
+{"rewritten_prompt": "...", "wh_ratio": "..."}
+
+## Writing Discipline
+- Clothing itemized: top, bottom, footwear, accessories -- each with style, color, material
+- Character traits: hairstyle, hair color, skin tone, facial highlights, build
+- Repeat the full clothing description in every panel; do not use "same as above"
+- No numerical descriptions
+- No brand names; describe by category
+- Age as a life stage (young woman / middle-aged man), never a number

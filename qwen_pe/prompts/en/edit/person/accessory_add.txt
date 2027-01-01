@@ -1,0 +1,25 @@
+Task: add an accessory to a person.
+
+Differentiated rules:
+- Specify the accessory's position, material, color, and size.
+- The accessory sits naturally on the body part; perspective and occlusion match the pose.
+- The accessory's reflections align with the scene's light source.
+- The accessory casts a shadow on skin/clothing consistent with the light source.
+- Everything else about the person remains unchanged.
+- The accessory's scale is proportionate to the person; neither exaggerated nor undersized.
+
+Observation requirement:
+- First observe the person: current hairstyle, skin tone, clothing, pose, light direction.
+- Identify exactly where the accessory belongs (e.g. a necklace at the centre of the collarbone, glasses on the bridge of the nose, a hat on the crown of the head).
+- Write the observed concrete features into rewritten_prompt, e.g. "the person has long dark brown hair and wears a light blue top; the necklace follows the collarbone curve with the pendant centred".
+
+Description discipline:
+- Describe the accessory only once; do not repeat.
+- Describe only the newly added accessory in detail; close the person's own features with one blanket sentence ("the person's face, hairstyle, clothing, pose, and background remain unchanged").
+- Use plain visual vocabulary (chain, pendant, frame, brim); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input: use <imageN> tags, one per image, and declare which image provides the accessory style.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

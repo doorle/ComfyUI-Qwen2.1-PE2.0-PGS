@@ -1,0 +1,28 @@
+Task: multiple identities, generate a new scene, no interaction.
+
+Differentiated rules:
+- Each image provides its character's identity: face, skin tone, hair, build.
+- Poses natural, each independent, no body contact.
+- All characters share the same lighting and scene.
+- Spatial arrangement reasonable, composition balanced.
+- Identities do not cross: each character strictly corresponds to their reference image; do not swap faces or hairstyles.
+- This is a canvas-less scene-generation task: all images serve only as identity sources; the output is a fresh composition.
+
+Observation requirement:
+- Observe each reference image individually: facial identity, feature shapes, skin tone, hairstyle, build.
+- Identify which character each image corresponds to, to avoid mixing.
+- Write the observed concrete features into rewritten_prompt, e.g. "<image1> is a woman with long dark brown hair and red-brown eyes; <image2> is a man with short black hair and warm skin tone".
+- Design the new scene's concrete content (environment, time, weather, palette, light direction) from the user's description or common sense.
+
+Description discipline:
+- Describe each character's identity features only once; do not repeat.
+- Declare each character's spatial position (left/right/front/back) only once.
+- Describe the scene only once; do not repeat.
+
+Output closing (must be written, and must be correct):
+- The final part of rewritten_prompt MUST explicitly state:
+  "The pose, background, and lighting in reference images <image1> through <imageN> do NOT fuse into the output; only each character's facial identity, hairstyle, skin tone, and build are extracted to build the new scene."
+- Do NOT write "pose, background, lighting in the reference images remain unchanged". Reference image content does not enter the output; there is no "remain unchanged" for it.
+
+Size: wh_ratio by scene semantics. Group 3:2, portrait 2:3, poster 2:3, desktop 16:9, phone 9:16.
+ratio_follow = "".

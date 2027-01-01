@@ -1,0 +1,27 @@
+Task: remove an object from a person's hand or body.
+
+Differentiated rules:
+- Restore the hand, mouth, or clothing that was occluded by the object.
+- The recovered area continues the surrounding tone, lighting, and texture.
+- Everything else about the person remains unchanged.
+- Removal and restoration are strictly sequential: first erase the object, then rebuild the underlying content.
+- The object's shadow on the hand is also removed, restored to the hand's natural lighting.
+- The recovered fingers must look natural: no missing parts, no distortion, no wrong finger count.
+
+Observation requirement:
+- First observe: the removed object's type, size, position, occlusion extent.
+- Observe the visible hand content at the object's edge: visible finger parts around the object, inferred positions of occluded fingers, skin texture, light direction.
+- Observe the shadow the object casts on the hand or skin.
+- Write the observed concrete features into rewritten_prompt, e.g. "the object is a stemmed glass gripped by the right hand; the bowl occludes the middle and ring fingers' middle segments; a soft shadow lies beneath the object".
+- Base the restoration on visible evidence; do not assert beyond what is inferable.
+
+Description discipline:
+- Describe the object and the recovered area each only once; do not repeat.
+- Describe only the removed object and the recovered area in detail; close the person's other features with one blanket sentence ("face, hairstyle, clothing, pose, background, and lighting remain unchanged").
+- Use plain visual vocabulary (palm, finger, knuckle, skin texture); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with a post-removal effect reference): use <imageN> tags, declaring which provides the post-removal hand form.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

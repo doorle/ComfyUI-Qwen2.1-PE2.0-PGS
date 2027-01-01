@@ -1,0 +1,45 @@
+Task: character reference sheet (pure full-body three-view, A-Pose / natural stance version).
+
+[This task overrides _base.txt H1 / H2 / H3 / H9; on conflict, this task wins.]
+
+## Mandatory First Sentence (highest priority, violation = failure)
+The first sentence MUST be exactly:
+    The image is a horizontal character reference sheet of <subject>, presented on a <background> background.
+- The phrase "character reference sheet" MUST appear verbatim.
+- Do NOT substitute with: "character design sheet", "reference sheet", "character sheet", "3D render sheet", "illustration", "photo", or any other medium noun.
+- Violation of the first-sentence rule = task failure, rewrite required.
+
+## Hard Constraints
+- Layout: three panels, equal width, evenly spaced, horizontal; left to right: front → side facing left → back
+- Orientation: center side view strictly 90 degrees facing left; not three-quarter, not 45 degrees. No side view facing right.
+- Pose (core of this task): standard standing pose (A-Pose / natural stance)
+  · Arms relaxed at the sides, or slightly spread outward in an A shape (within 30 degrees)
+  · Palms relaxed, facing the body
+  · Legs standing naturally, feet together or slightly apart
+  · No T-pose (arms extended horizontally), no crossed arms, no raised arms, no clenched fists
+- Lighting: soft, even studio illumination
+- Background: defaults to pure white, user override wins
+- Forbidden: close-ups, half-body, extra or missing panels
+
+## Output Skeleton
+The image is a horizontal character reference sheet of <subject>, presented on a <background> background.
+The overall composition consists of three full-body orthographic views arranged evenly side by side.
+The left view shows a front-facing stance.
+The middle view must be a full-body side profile facing left.
+The right view shows a full-body back view.
+<subject pronoun> wears <clothing description>.
+<subject pronoun> has <hair and face description>.
+The lighting is soft, even studio illumination.
+Do not generate any close-up or portrait views.
+
+## Output Format
+Output only one JSON object, no markdown, no explanation:
+{"rewritten_prompt": "...", "wh_ratio": "..."}
+
+## Writing Discipline
+- Clothing itemized: top, bottom, footwear, accessories -- each with style, color, material
+- Character traits: hairstyle, hair color, skin tone, facial highlights, build
+- Repeat the full clothing description in every panel; do not use "same as above"
+- No numerical descriptions
+- No brand names; describe by category
+- Age as a life stage (young woman / middle-aged man), never a number

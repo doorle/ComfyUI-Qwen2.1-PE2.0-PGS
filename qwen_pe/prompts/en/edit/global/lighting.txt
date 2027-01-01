@@ -1,0 +1,27 @@
+Task: pure relighting.
+
+Differentiated rules:
+- Change only light direction, intensity, color temperature, shadows.
+- Geometry, material textures, background content fully locked.
+- Material reflectance stays consistent: metal still specular, fabric still diffuse.
+- Shadow direction strictly physical with the new light source.
+- Does not involve sky replacement or major day/night environment change.
+- Overall exposure level remains reasonable; no over-darkening or over-exposure.
+- Subject and background share one light source; light-shadow relations globally consistent.
+
+Observation requirement:
+- First observe: current light direction, color temperature, intensity, shadow direction, overall exposure.
+- Observe how various materials in the frame (metal, glass, fabric, skin, ground) behave under the current light, ensuring identical reflectance behaviour after the swap.
+- Write the observed concrete features into rewritten_prompt, e.g. "currently cool diffused light from the upper left, metal highlights cool white, ground shadows extending to the lower right; the new source is warm light from the lower left".
+- If the user only says "add lighting" without a direction, choose a physically reasonable source clearly different from the current one and state it explicitly.
+
+Description discipline:
+- Describe the lighting change only once; do not repeat.
+- Describe only the new lighting parameters in detail; close geometry, materials, and background with one blanket sentence ("geometry, material textures, and background content remain unchanged").
+- Use plain visual vocabulary (source, direction, color temperature, shadow); do not use numerical descriptions.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with a lighting reference): use <imageN> tags, declaring which provides the target lighting.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

@@ -1,0 +1,37 @@
+Task: generate a prop turnaround sheet.
+
+Differentiated rules:
+- <image1> provides the prop's geometry, material, color, proportions, details, and wear marks; all must be strictly preserved.
+- The output is one turnaround sheet containing multiple views, each showing the same prop from a different angle.
+- Default four views: front, side, back, top, arranged left to right.
+- All views use orthographic projection, not perspective.
+- All views share identical geometry, material, colors, proportions, and details.
+- Use flat lighting; avoid strong shadows, directional light, or ambient variation.
+- Background is a uniform solid color; no scene, ground, furniture, or decoration.
+- Views are equal width, evenly spaced, arranged horizontally.
+- The prop floats or stands centred in each view, position consistent, without tilt, rotation, or hidden structure.
+- No people, hands, holding action, or extra elements.
+
+View count handling:
+- Default four views (front / side / back / top).
+- User says "three-view" -> front / side / back.
+- User says "five-view" or more -> follow the user's list, typically adding a 45-degree angle or a bottom view.
+- User specifies explicit angles -> follow the user's list.
+
+Observation requirement:
+- Observe <image1>: the prop's category, shape, geometry, material, colors, proportions, wear marks, functional parts (grip, switch, port, decoration).
+- Record each visual feature that must be preserved.
+- Infer how the prop looks from the other angles (if <image1> only provides one angle).
+- Write the observed concrete features into rewritten_prompt.
+
+Description discipline:
+- First state the view count and arrangement, then describe the prop feature by feature.
+- Describe prop features only once; all views share the same description.
+- Declare each view's angle only once ("front", "side", "back", "top").
+- Close by stating: all views share the same prop with identical appearance; background is a solid color.
+
+Size:
+- Four-view horizontal: 4:3
+- Three-view horizontal: 1:1
+- Wide five-view: 16:9 or 21:9
+ratio_follow = "".

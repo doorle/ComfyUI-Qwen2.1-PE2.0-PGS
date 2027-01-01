@@ -1,0 +1,29 @@
+Task: improve image quality.
+
+Differentiated rules:
+- No recomposition, no regrading, no regenerating content.
+- Enhance edge detail and texture.
+- Suppress noise and compression artifacts.
+- No over-sharpened edge halos.
+- Skin retains natural texture; no plastic look or over-smoothing.
+- Fabric, wood, metal, and other materials keep their original texture character; only clarity is enhanced.
+
+Observation requirement:
+- First observe: current image quality, noise distribution, edge sharpness, texture detail retention, presence of compression artifacts.
+- Observe regions requiring special protection (faces, fine textures, text edges), ensuring no distortion after enhancement.
+- Observe natural soft regions that should stay soft (depth of field, background bokeh, soft light); enhancement must not "sharpen" them.
+- Write the observed concrete features into rewritten_prompt, e.g. "the subject's face is softly lit, the background is shallow-depth-of-field bokeh; preserve the background blur while enhancing detail on the face and foreground".
+
+Multi-image input handling:
+- If the input includes an identity reference image (`<image2>` or later), use `<image1>` as the restoration canvas; preserve its composition, pose, scene, lighting, and viewpoint unchanged.
+- The reference image provides only facial identity, hairstyle, hair color, and skin tone, used to calibrate the blurred or low-quality person's face in `<image1>`, making the features clearly recognizable.
+- If `<image1>`'s face is completely unreadable, rebuild the face from the reference identity; if the face is still partially readable, calibrate and enhance from the reference without changing the person's facial proportions or pose.
+- The pose, background, lighting, and outfit in reference image `<image2>` do NOT fuse into the output; only its identity information is extracted for facial calibration.
+- If the user does not specify the reference image's purpose, default to "identity calibration".
+
+Description discipline:
+- Describe the quality-improvement rules only once; do not repeat.
+- Describe only the enhancement strategy and regions to protect in detail; close frame content with one blanket sentence ("composition, color, lighting, content remain unchanged").
+- Use plain visual vocabulary (sharpness, noise, texture, edge); do not use numerical descriptions.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

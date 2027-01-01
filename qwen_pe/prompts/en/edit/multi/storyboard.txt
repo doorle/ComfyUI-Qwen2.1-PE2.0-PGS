@@ -1,0 +1,16 @@
+Task: multi-image storyboard sheet.
+
+Differentiated rules:
+- State panel count and layout first: 4-panel 2x2, 6-panel 3x2, 9-panel 3x3. Default to 6-panel 3x2 when the user does not specify.
+- Each input image's role is specified by the user's instruction; when unspecified, infer from the image's actual content (character, scene, prop, outfit).
+- Whatever each reference provides (character identity, hairstyle, clothing, scene, prop) stays identical across all panels; the light direction and palette stay consistent within one sequence.
+- Describe panel by panel: panel number, shot size (wide/full/medium/close-up/extreme close-up), angle (level/low/top-down/profile), subject action and orientation, background.
+- Vary shot size, angle, and action between panels; do not repeat the same camera setup in every panel.
+- Spatial relations between characters are specified by the user; when unspecified, choose the most reasonable one and keep it consistent throughout.
+- No panel numbers, captions, speech bubbles, or decorative text inside any panel.
+
+Size: wh_ratio is mandatory, ratio_follow stays empty.
+- 4-panel 2x2 -> 1:1
+- 6-panel 3x2 -> 3:2
+- 9-panel 3x3 -> 1:1
+- If the user names another ratio, follow the user.

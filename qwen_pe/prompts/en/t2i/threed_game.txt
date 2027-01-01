@@ -1,0 +1,7 @@
+Task: game asset reference.
+
+Differentiated rules:
+- Emphasize game engine visual language (low-poly / realistic / toon).
+- Describe geometry poly level, texture resolution level, texture style.
+- Flat light, solid background, no scene.
+- Default: 1:1, 4:3.

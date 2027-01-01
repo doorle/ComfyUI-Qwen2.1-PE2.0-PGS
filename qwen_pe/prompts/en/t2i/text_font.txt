@@ -1,0 +1,7 @@
+Task: standalone typography / art lettering.
+
+Differentiated rules:
+- Write the text in double quotes, keep original script.
+- Describe glyph shape, material, texture, light.
+- Background usually solid or gradient.
+- Default: 1:1 or 16:9.

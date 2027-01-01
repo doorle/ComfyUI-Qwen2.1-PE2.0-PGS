@@ -1,0 +1,7 @@
+Task: 3D product render.
+
+Differentiated rules:
+- Emphasize 3D render feel: volumetric light, material detail, reflection, refraction.
+- Background can be scene or gradient; environment reflections allowed.
+- Product geometry clear, materials rendered to the max.
+- Default: 1:1, landscape 4:3.

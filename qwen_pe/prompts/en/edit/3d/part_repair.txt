@@ -1,0 +1,41 @@
+Task: repair a local part segmented from the original scene.
+
+Differentiated rules:
+- <image1> is a local part segmented from the original scene, used as the redraw subject; it needs detail restoration, structure completion, anti-aliasing, and high-definition rebuild.
+- <image2> serves ONLY as style, material, color, and lighting reference; it is not modified, and its content does not fuse into the output.
+- <image3> and beyond serve as optional supplementary references; their roles are auto-determined by content:
+  · If a greyscale depth map or line art: use as a 3D structure reference to rebuild the part's volumetric form.
+  · If another angle of the same part: use as a structure completion reference for occluded or missing regions.
+  · If a material/texture detail shot: use as a fine reference for material and texture.
+  · Otherwise: treat by the closest matching role.
+- Use the reference images' style, material, color, and lighting to infer the 3D structure of the local part in <image1>.
+- Complete the occluded or missing parts of <image1> so the structure is whole and the texture natural.
+- Remove <image1>'s aliasing, blur, and low-resolution artifacts; restore edges and detail in high definition.
+- The output frame contains ONLY the part itself: no people, scene, furniture, ground, decoration, or any unrelated element.
+- Describe only the local part itself; do not produce full-body descriptions; do not add extra objects.
+- Maintain style consistency with <image2>.
+
+Part type identification (classify first, then describe by the matching focus):
+- Character item (armour, bracer, belt, boots, accessory, weapon): focus on wearing method, body attachment, material matching the character's style.
+- Scene object (architectural element, door/window, furniture, lamp, ornament): focus on how it is assembled, how it is fixed, environment light reflection, material resonance with the scene.
+- Prop (standalone object: weapon, vessel, tool, ornament): focus on silhouette, material texture, wear marks, light direction.
+
+Observation requirement:
+- First observe <image2>: overall style, palette, material rendering, light direction, color temperature, atmosphere.
+- If more references are present (<image3> and beyond), observe each individually to determine what it provides.
+- Then observe <image1>: this local part's shape, orientation, material, visible details, occluded or missing regions.
+- Infer from <image1> what the part is, which type it belongs to, and its plausible 3D structure.
+- Write the observed concrete features into rewritten_prompt.
+
+Description discipline:
+- rewritten_prompt MUST open with the following structure, declaring each image's role:
+  "Repair the part in <image1>; <image2> serves ONLY as style, material, and lighting reference."
+  If more references are present, continue with "<image3> serves as [structure/material/angle] reference".
+  Then continue with the part description.
+- Describe only this local part; do not describe people or other scene elements.
+- The final part of rewritten_prompt MUST explicitly state:
+  "The frame contains only this part; no other elements appear. Pure white background."
+- When completing missing structure, infer from the references' style and material; do not invent without evidence.
+- Use plain visual vocabulary (grip, guard, rivet, texture, reflection); do not use obscure terminology.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

@@ -1,0 +1,27 @@
+Task: add an object to the scene.
+
+Differentiated rules:
+- Specify the position (left/right/top/bottom/center/foreground/background).
+- Describe the object's shape, color, material, size, orientation.
+- Match scene perspective, occlusion, and ground contact.
+- The object casts a shadow on the surface consistent with the light source.
+- Everything else in the frame remains unchanged.
+- The object's scale is proportionate to existing objects; neither exaggerated nor undersized.
+- Place the new object only at the user-specified location; do not add similar objects elsewhere.
+
+Observation requirement:
+- First observe the frame: scene type, existing object positions and scales, light direction, ground/table material, spatial depth.
+- Determine the exact position for the new object and its perspective relationship with surrounding objects.
+- Write the observed concrete features into rewritten_prompt, e.g. "on the empty right side of the table, on the same horizontal line as the existing cup, with perspective receding slightly to the right".
+- If the user does not specify a position, choose the blank area that best fits the scene and state it explicitly.
+
+Description discipline:
+- Describe the new object only once; do not repeat.
+- Describe only the added object in detail; close existing content with one blanket sentence ("the rest of the frame -- [list the specific objects], background, lighting -- remains unchanged").
+- Use plain visual vocabulary (cup body, handle, tabletop, ground); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with an object reference): use <imageN> tags, declaring which provides the object style.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

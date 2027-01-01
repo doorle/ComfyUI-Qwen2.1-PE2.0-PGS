@@ -1,0 +1,8 @@
+Task: cutout-friendly asset (person/object/subject extraction).
+
+Differentiated rules:
+- Subject clear, silhouette complete, boundary distinct from background.
+- Background pure white, black, or green screen for easy cutout.
+- No ground, no cast shadow on background.
+- Subject internal detail rendered fully.
+- Default: 1:1 (sticker/icon), 2:3 (vertical person), 3:2 (horizontal element).

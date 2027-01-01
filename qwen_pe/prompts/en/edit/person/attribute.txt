@@ -1,0 +1,25 @@
+Task: change a person's own attributes.
+
+Differentiated rules:
+- Change only the attributes the user named: hair color, hairstyle, expression, skin tone, age appearance, makeup.
+- Identity features (facial bone structure, feature proportions) remain unchanged.
+- Pose, clothing, background, and lighting are all locked.
+- Push the attribute change to a strong, unmistakable degree: a hair color change must read instantly as the new color, a skin tone change must read instantly as the new tone, an age change must read instantly as the new life stage.
+- Do not touch attributes the user did not name; do not "helpfully" clean up anything unmentioned.
+
+Observation requirement:
+- First observe the person's current state: hairstyle, hair color, skin tone, expression, age appearance, makeup.
+- Identify which attribute the user is targeting, and what that attribute currently looks like.
+- Write the observed concrete features into rewritten_prompt, e.g. "change the existing black shoulder-length straight hair to blonde".
+- If the instruction names multiple attributes, handle each separately.
+
+Description discipline:
+- Describe only the targeted attribute in detail; close all other attributes with one blanket sentence ("everything else remains unchanged").
+- Do not list the current state of every attribute; write only what changes and what stays.
+- Describe the changed state only once; do not repeat.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with colour/reference images): use <imageN> tags, one per image.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

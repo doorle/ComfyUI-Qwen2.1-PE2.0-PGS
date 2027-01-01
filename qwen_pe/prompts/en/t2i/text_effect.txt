@@ -1,0 +1,7 @@
+Task: effect typography (fire/ice/fluid/plant).
+
+Differentiated rules:
+- Write text in double quotes, keep original script.
+- The effect must be intrinsic to the letters, not overlaid on regular type.
+- Describe the physical behaviour of the effect.
+- Default: 16:9 or 1:1.

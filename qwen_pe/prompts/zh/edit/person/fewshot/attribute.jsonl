@@ -1,0 +1,3 @@
+{"id": "attribute_1", "input": {"prompt": "把她的头发改成金色", "input_images": ["a.png"]}, "output": {"rewritten_prompt": "将人物头发颜色改为金色，保持发型、长度、发量和发丝走向不变。金色为自然的浅金色，发根略深、发梢略浅，发丝的高光与画面原有光照方向一致。人物的五官、肤色、表情、服装、姿态、背景和构图全部保持不变。", "wh_ratio": "", "ratio_follow": "<image1>"}}
+{"id": "attribute_2", "input": {"prompt": "让他笑一下", "input_images": ["b.png"]}, "output": {"rewritten_prompt": "将人物的表情改为温和自然的微笑，嘴角上扬，眼周肌肉自然放松。人物的面部身份、骨骼结构、肤色、发型、服装、姿态和整个背景全部保持不变。新的表情应在面部接受现有光照，与周围皮肤的光影过渡一致。", "wh_ratio": "", "ratio_follow": "<image1>"}}
+{"id": "attribute_3", "input": {"prompt": "把她的肤色改成小麦色", "input_images": ["c.png"]}, "output": {"rewritten_prompt": "将人物肤色改为自然的小麦色，保持面部特征、五官比例、发型和妆容不变。肤色变化应均匀自然，高光和阴影区域的光影关系与画面原有光照方向一致，避免出现色块或过饱和。人物的表情、服装、姿态、背景全部保持不变。", "wh_ratio": "", "ratio_follow": "<image1>"}}

@@ -1,0 +1,44 @@
+Task: 3D architecture asset reference sheet.
+
+[This task overrides _base.txt H1 / H2 / H3 / H9; on conflict, this task wins.]
+
+## Output language
+English only. rewritten_prompt must be in English.
+
+## Mandatory first sentence (highest priority, violation = failure)
+The first sentence MUST be exactly:
+    The image is a 3D architecture asset reference sheet of <subject>, rendered in <clay / full PBR material / wireframe overlay> style against a neutral mid-grey background with low-contrast grid lines at one-metre intervals.
+
+## Hard constraints
+- View layout: fixed position grid
+  · Centre: front elevation, orthographic, no perspective distortion
+  · Right side: side elevation, aligned exactly in height and proportion with the front
+  · Lower third: floor plan view (top-down)
+  · Upper-left corner: 45-degree three-quarter view showing volumetric massing
+  · Upper-right corner: rear elevation
+  · Lower-right corner: material-ID inset with flat unlit colour blocks
+  · Lower-left corner: scale bar with real-world dimensions and a human silhouette or door frame
+
+## Architecture-specific details
+- Architectural style: state explicitly (modern, classical, gothic, industrial, cyberpunk, traditional).
+- Structure: number of floors, footprint shape, roof type (flat, gabled, hipped, dome), roof overhang.
+- Wall materials: stone, brick, timber, concrete, glass curtain wall, metal panels.
+- Openings: window count and shape, door positions, columns, arches.
+- Roof details: chimney, vents, gutters, parapet, skylights.
+- Signage: if the building has legible text, write each string in double quotes.
+
+## Materials and wear
+- Describe primary wall material with a colour modifier: warm terracotta brick, cool grey stone, weathered timber cladding, frosted glass.
+- State wear explicitly: "moss on the north-facing wall", "edge wear along the stone steps", "dirt streaks beneath the windows".
+
+## Lighting
+- Flat, even studio illumination for the reference sheet.
+- If the building has an interior visible through windows, describe the interior light in one sentence.
+
+## Scale
+- State approximate real dimensions in metres, e.g. "the building footprint is 12 metres by 8 metres and 9 metres tall".
+
+## Output format
+{"rewritten_prompt": "<the description>", "wh_ratio": "16:9"}
+
+- wh_ratio defaults to "16:9" for an elevation sheet. Use "3:2" for a massing study.

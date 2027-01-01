@@ -1,0 +1,3 @@
+{"id": "hold_rm_1", "input": {"prompt": "去掉她手里的烟", "input_images": ["a.png"]}, "output": {"rewritten_prompt": "移除人物手中的香烟，恢复被香烟和手指遮挡的手掌区域。恢复后的手掌延续周围皮肤的色调、纹理和光影，指节的细节自然完整，不留烟头痕迹或色块。人物的面部、发型、服装、姿态、背景和光照全部保持不变。", "wh_ratio": "", "ratio_follow": "<image1>"}}
+{"id": "hold_rm_2", "input": {"prompt": "把手里拿的杯子去掉", "input_images": ["b.png"]}, "output": {"rewritten_prompt": "移除人物手中的杯子，恢复被杯子遮挡的手指和手掌。恢复后的手应延续周围区域的肤色、纹理和光影，手指姿势自然放松。不留杯子的任何痕迹及其投影。画面其他部分全部保持不变。", "wh_ratio": "", "ratio_follow": "<image1>"}}
+{"id": "hold_rm_3", "input": {"prompt": "拿掉嘴里的棒棒糖", "input_images": ["c.png"]}, "output": {"rewritten_prompt": "移除人物嘴里的棒棒糖，恢复被棒棒糖和手部遮挡的嘴唇和口腔区域。恢复后的嘴唇延续周围皮肤的色调、纹理和光影，唇形自然完整，牙齿和舌头按原有状态呈现。人物的面部、表情（除嘴部）、发型、服装、姿态、背景和光照全部保持不变。", "wh_ratio": "", "ratio_follow": "<image1>"}}

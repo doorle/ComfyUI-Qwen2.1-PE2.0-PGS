@@ -1,0 +1,6 @@
+Task: web / landing / dashboard UI.
+
+Differentiated rules:
+- Top bar -> sidebar -> main area -> bottom bar; walk by region.
+- Write all buttons, labels, placeholders as text, quoted.
+- Default: 16:9 or 4:3.

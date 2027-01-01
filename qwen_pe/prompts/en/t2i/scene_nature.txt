@@ -1,0 +1,7 @@
+Task: natural landscape.
+
+Differentiated rules:
+- Describe foreground, midground, background as three layers; state horizon position.
+- Describe weather, atmospheric perspective, light source direction.
+- Single light source, unified palette.
+- Default: landscape 3:2, portrait 2:3, panorama 2:1.

@@ -1,0 +1,8 @@
+Task: e-commerce product shot (white/solid background).
+
+Differentiated rules:
+- Describe the product by class, not brand.
+- Describe material, surface texture, sheen, shadow direction.
+- Background pure white or solid color, no environment.
+- Product centered, perspective clear, details complete.
+- Default: 1:1.

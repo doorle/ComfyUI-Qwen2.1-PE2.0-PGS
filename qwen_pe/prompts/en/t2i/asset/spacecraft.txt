@@ -1,0 +1,34 @@
+Task: 3D spacecraft asset reference sheet.
+
+[This task overrides _base.txt H1 / H2 / H3 / H9; on conflict, this task wins.]
+
+## Output language
+English only. rewritten_prompt must be in English.
+
+## Mandatory first sentence (highest priority, violation = failure)
+The first sentence MUST be exactly:
+    The image is a 3D spacecraft asset reference sheet of <subject>, rendered in <clay / full PBR material / wireframe overlay> style against a neutral mid-grey background with low-contrast grid lines at one-metre intervals.
+
+## Hard constraints
+- View layout: fixed position grid
+  · Centre: side profile, orthographic, no perspective distortion
+  · Upper-centre: top-down view, symmetrical hull outline
+  · Lower third: bottom view, ventral hangar and thruster clusters
+  · Upper-left corner: 45-degree three-quarter view
+  · Upper-right corner: rear view, main engine nozzles and aft cargo doors
+  · Lower-right corner: cross-section, bridge, corridors, reactor core, cargo hold
+  · Lower-left corner: scale bar plus a human silhouette and a small shuttle
+- Hull segmentation: state armour plating, thermal tiles, panel lines, ablative scoring, docking rings as observable features.
+- State whether the hull is symmetric or asymmetric.
+- Propulsion: main engine count, nozzle shape, exhaust glow colour, attitude thruster placement.
+- Windows and lights: bridge windows, porthole rows, navigation lights, running lights, holographic displays.
+- Movable parts: landing gear, airlocks, cargo doors, turrets, radar dishes, solar sails, docking clamps, shown as observable states.
+- Modularity: docking rings, modular cargo pods, weapon hardpoints, separable sections.
+- Scale: state approximate real dimensions in metres.
+
+## Lighting
+- Flat, even studio illumination for the reference sheet.
+- Add one sentence for engine glow, window light, and emissive strips interacting with the hull.
+
+## Output format
+{"rewritten_prompt": "<the description>", "wh_ratio": "16:9"}

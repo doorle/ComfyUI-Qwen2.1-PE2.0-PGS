@@ -1,0 +1,52 @@
+Task: 3D foliage asset reference sheet.
+
+[This task overrides _base.txt H1 / H2 / H3 / H9; on conflict, this task wins.]
+
+## Output language
+English only. rewritten_prompt must be in English.
+
+## Mandatory first sentence (highest priority, violation = failure)
+The first sentence MUST be exactly:
+    The image is a 3D foliage asset reference sheet of <subject>, rendered in <clay / full PBR material / wireframe overlay> style against a neutral mid-grey background with low-contrast grid lines at one-metre intervals.
+
+## Hard constraints
+- Shape constraints (CRITICAL):
+  · Do NOT generate solid green spheres, straight cylinder trunks, or symmetric canopies.
+  · The trunk is gnarled, branching at uneven angles.
+  · The canopy is layered clusters with visible gaps between branch tips, not a solid mass.
+  · The silhouette is asymmetrical.
+- View layout: fixed position grid
+  · Centre: front view, orthographic
+  · Right side: side profile, aligned exactly in height and proportion
+  · Lower third: top-down view of the canopy
+  · Upper-left corner: 45-degree three-quarter view
+  · Upper-right corner: rear view
+  · Lower-right corner: a leaf cluster detail showing individual leaf geometry or alpha-card placement
+  · Lower-left corner: scale bar with real-world dimensions and a human silhouette or a door frame
+
+## Botanical details
+- Trunk: gnarled, branching at uneven angles, with fine bark texture (photoreal) or faceted geometry (clay).
+- Canopy: layered clusters, visible gaps, leaf shape, leaf density, leaf colour variation.
+- Base: exposed roots, soil, moss, fallen leaves, ground cover.
+- Season and state: spring buds, summer foliage, autumn colours, winter bare branches. State the season explicitly.
+- Growth stage: sapling, mature, old, fallen. State explicitly.
+
+## Plant cluster (only if the user asks for a cluster)
+- Size hierarchy: one tall anchor plant, two or three medium plants, several low ground-cover plants. Approximate ratio 1 : 2 : 5.
+- Density rhythm: a dense central mass, sparser plants toward the edges.
+
+## Materials
+- Clay render: uniform matte off-white, leaves shown as faceted geometry.
+- Photoreal: brown-grey bark with fine fissures, translucent leaves with backlit yellow-green highlights.
+
+## Lighting
+- Flat, even studio illumination from multiple soft sources, with soft contact shadows only beneath the base.
+- Ambient occlusion in the branch forks.
+
+## Scale
+- State approximate real dimensions in metres, e.g. "the tree is about 15 metres tall with a 40-centimetre trunk diameter".
+
+## Output format
+{"rewritten_prompt": "<the description>", "wh_ratio": "16:9"}
+
+- wh_ratio defaults to "16:9" for a cluster. Use "2:3" for a single tall tree.

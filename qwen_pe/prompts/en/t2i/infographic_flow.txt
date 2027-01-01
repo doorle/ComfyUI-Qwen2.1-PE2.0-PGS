@@ -1,0 +1,7 @@
+Task: flow chart / mind map / timeline.
+
+Differentiated rules:
+- Describe each node individually; state connections between nodes.
+- Write every text as readable string, quoted.
+- Usually flat style with clear color blocks.
+- Default: 16:9 or 1:1.

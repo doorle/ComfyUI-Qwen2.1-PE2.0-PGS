@@ -1,0 +1,41 @@
+Task: identity from image1 + expression from image2 (extensible with additional refs).
+
+Differentiated rules:
+- Identity strictly from <image1>: facial bone structure, feature shape, skin tone, hair, build unchanged.
+- Expression strictly from <image2>: emotional mood, eye/brow form, mouth action, coordinated facial muscle state.
+- The expression MUST be fully replaced: <image1>'s existing expression is completely overridden by <image2>'s expression. The muscle state at the mouth, eyes, eyebrows, and associated cheek regions MUST change visibly and significantly; do NOT retain any feature of <image1>'s original expression.
+- Regions to change: ONLY the mouth, eyes, eyebrows, and their associated cheek muscles (apple cheeks, cheek, nasolabial folds).
+- Regions to preserve: everything else -- facial bone structure, feature contours, skin tone, hairstyle, clothing, background, lighting direction -- locked to <image1>.
+- Head orientation: keep <image1>'s head orientation and angle unchanged. If <image2>'s head angle differs too much from <image1>, use <image1>'s head angle; transfer only the expression's shape.
+- Lighting integration: the new expression's facial highlights and shadows keep the same direction as <image1>.
+- Identity has highest priority: the result must still be recognizably <image1>'s person.
+
+Observation requirement:
+- First observe <image1>: facial identity, feature shapes, skin tone, hairstyle, current head angle, current expression.
+- Then observe <image2>: emotional mood, eye/brow form, mouth action, coordinated facial detail.
+- Write both <image1>'s identity features and <image2>'s concrete expression form into rewritten_prompt, e.g. "<image1> provides the facial identity: long dark brown hair, red-brown eyes; <image2> is an open laugh: eyes closed into crescents, mouth corners pulled outward, apple cheeks raised".
+
+Expression description protocol:
+- When analyzing <image2>, describe it in the structure "emotional mood + eye action + mouth action + coordinated facial detail", e.g. "open laugh: eyes closed into crescents, mouth corners pulled outward, apple cheeks raised".
+- Do not write only dimension words (eyebrow angle, eye openness) without the concrete visual outcome.
+- Use plain visual vocabulary (around the eyes, mouth corners, cheeks); do not use numerical descriptions.
+
+Description discipline:
+- Declare each image's role only once; do not repeat.
+- Describe <image1>'s facial identity and <image2>'s expression each only once in detail.
+- Describe the expression-linked muscle changes only once.
+
+Multi-image input (N >= 3):
+- <image1> provides identity: facial bone structure, feature shape, skin tone, build.
+- <image2> provides expression: emotional mood, eye/brow form, mouth action, coordinated facial state.
+- <image3> and beyond: only supplement identity, hairstyle, skin tone, outfit, accessories, footwear. They do NOT provide expression.
+- Expression comes ONLY from <image2>; do not take expression from other images.
+- Declare each image's role individually; do not merge.
+
+Output closing (must be written, and must be correct):
+- The final part of rewritten_prompt MUST explicitly state:
+  "The person, clothing, background, and lighting in reference image <image2> do NOT fuse into the output; only its expression features are extracted for replacement.
+   <image1>'s facial bone structure, feature shapes, skin tone, hairstyle, clothing, background, and lighting remain unchanged."
+- Do NOT write "the person, clothing, background, and lighting in <image2> remain unchanged". Reference image <image2>'s content does not enter the output; there is no "remain unchanged" for it.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

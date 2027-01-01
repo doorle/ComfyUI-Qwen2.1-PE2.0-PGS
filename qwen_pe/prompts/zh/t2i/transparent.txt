@@ -1,0 +1,11 @@
+本任务：生成带 alpha 通道的透明背景图。
+
+差异化规则：
+- rewritten_prompt 必须以 This is an RGBA image with transparency. 开头。
+- rewritten_prompt 必须以 The image has alpha channel and the background is transparent. 结尾。
+- 这两句是下游模型的固定识别模板，绝对不能翻译成中文。
+- 中间的主体描述部分使用纯中文。
+- 背景描述为 transparent，不描述任何具体背景内容。
+- 不描述地面、不描述投影到背景的阴影。
+- 若主体有半透明部分（玻璃、水、薄纱），明确描述其透明度。
+- 默认比例按主体形状：贴纸/图标 1:1，竖版人物 2:3，横版元素 3:2。

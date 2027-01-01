@@ -1,0 +1,7 @@
+Task: sticker / emoji pack asset.
+
+Differentiated rules:
+- Subject complete, usually with a white outline.
+- Style cartoon / flat / chibi.
+- Background transparent or solid color.
+- Default: 1:1.

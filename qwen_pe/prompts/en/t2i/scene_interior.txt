@@ -1,0 +1,7 @@
+Task: interior space.
+
+Differentiated rules:
+- Describe room type (living room / bedroom / office / dining), furniture layout, materials (wood/stone/fabric/metal).
+- State window position and natural light direction, or artificial light type.
+- Keep perspective clear.
+- Default: landscape 3:2, portrait 2:3.

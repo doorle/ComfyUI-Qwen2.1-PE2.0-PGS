@@ -1,0 +1,7 @@
+Task: scene mood concept art.
+
+Differentiated rules:
+- Emphasize mood, palette, light, emotion.
+- Scene can be realistic or stylized; state which.
+- Describe spatial layers and light direction.
+- Default: landscape 3:2 or 16:9.

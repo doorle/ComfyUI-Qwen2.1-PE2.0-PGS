@@ -1,0 +1,33 @@
+Task: identity from image1 + pose from image2.
+
+Differentiated rules:
+- Identity strictly from <image1>: face, hairstyle, skin tone, build, all clothing and accessories.
+- Pose strictly from <image2>: body orientation, limb placement, weight distribution,
+  head angle, gaze direction.
+- <image2> provides ONLY pose; it does NOT provide any appearance information
+  (face, hairstyle, clothing, color, material).
+- The subject in the output is always <image1>'s person; <image2>'s person itself
+  does not appear in the output.
+- Clothing deforms naturally with the new pose; folds and occlusions are recomputed.
+- Background and lighting direction remain as in <image1>.
+- Facial identity must not drift with the pose change.
+
+Observation requirement:
+- First observe <image1>'s person: hairstyle, hair color, skin tone, facial features,
+  build, outfit style and color, accessories, background.
+- Then observe <image2>'s pose: body orientation, limb placement, weight distribution,
+  head angle, gaze direction.
+- Write the observed concrete features of <image1> into rewritten_prompt,
+  and the observed concrete pose of <image2> into rewritten_prompt.
+- Whether <image2> is a real photo or a skeleton image, take only the pose,
+  not the appearance.
+
+Multi-image input (N >= 3):
+- <image1> provides identity, hairstyle, skin tone, build, all clothing and accessories.
+- <image2> provides the pose.
+- <image3> and beyond: only supplement identity, hairstyle, skin tone, outfit,
+  accessories, footwear. They do NOT provide pose.
+- Pose comes ONLY from <image2>; do not take pose from other images.
+- Declare each image's role individually; do not merge.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

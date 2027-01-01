@@ -1,0 +1,7 @@
+Task: prop / vehicle concept design.
+
+Differentiated rules:
+- Describe shape, structure, material, functional parts.
+- State single design or multi-view sheet.
+- Background simple, contrast clear with subject.
+- Default: single 1:1, sheet 4:3.

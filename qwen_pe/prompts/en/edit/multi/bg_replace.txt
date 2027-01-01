@@ -1,0 +1,28 @@
+Task: subject from image1 + background from image2.
+
+Differentiated rules:
+- Use <image1> as the foreground subject; preserve silhouette, pose, clothing, face.
+- <image2> provides the new background scene, ambient light, atmosphere.
+- Subject edges blend naturally into the new background.
+- Subject lighting adjusts to match <image2>'s light direction.
+- Shadows reasonable, overall tonal harmony.
+- The subject's identity, proportions, and pose do not change due to the background swap.
+
+Observation requirement:
+- First observe <image1>: subject silhouette, pose, clothing, face, current light direction, current background.
+- Then observe <image2>: scene type, light direction, color temperature, ground material, atmosphere.
+- Write the observed concrete features into rewritten_prompt, e.g. "<image1> shows a person with long dark brown hair in a red top, currently lit by indoor warm light; <image2> is a seaside sunset with warm orange tones and light from the left-rear".
+- The subject's position, scale, and perspective within the new background match <image1>.
+
+Description discipline:
+- Declare each image's role only once; do not repeat.
+- Describe <image2>'s scene only once; do not repeat.
+- Describe subject features only once; close other content with one blanket sentence.
+
+Output closing (must be written, and must be correct):
+- The final part of rewritten_prompt MUST explicitly state:
+  "The person, pose, and clothing in reference image <image2> do NOT fuse into the output; only its background, lighting, and atmosphere are extracted for replacement.
+   The person, pose, clothing, and face in <image1> remain unchanged."
+- Do NOT write "the person, pose, and clothing in <image2> remain unchanged". Reference image <image2>'s person content does not enter the output; there is no "remain unchanged" for it.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

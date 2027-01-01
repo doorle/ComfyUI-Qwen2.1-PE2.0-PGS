@@ -1,0 +1,6 @@
+Task: mobile UI screen.
+
+Differentiated rules:
+- Top bar -> main area -> bottom nav; walk by region.
+- Write all buttons, labels, placeholders as text, quoted.
+- Default: 9:16.

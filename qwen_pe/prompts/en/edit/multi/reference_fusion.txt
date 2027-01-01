@@ -1,0 +1,30 @@
+Task: face from image1 + pose from image2 + outfit from image3.
+
+Differentiated rules:
+- <image1> provides facial identity, <image2> provides pose, <image3> provides outfit.
+- Subject holds <image2>'s pose and composition.
+- Facial identity strictly from <image1>.
+- Outfit from <image3>, fitted naturally to the body with folds following the pose.
+- Lighting unified overall.
+- Identity has highest priority: face must not drift with pose or outfit fusion.
+- The three references are strictly separate: do not take pose from <image1>, do not take face from <image3>.
+
+Observation requirement:
+- First observe <image1>: facial identity, feature shapes, skin tone, face contour.
+- Then observe <image2>: body orientation, limb placement, weight distribution, head angle, gaze direction, composition.
+- Finally observe <image3>: outfit style, color, material, pattern, detail, visible text.
+- Write the observed concrete features into rewritten_prompt, e.g. "<image1> provides the facial identity: long dark brown hair, straight bangs, red-brown eyes; <image2> shows a one-leg-standing pose with the right hand raised to the chin; <image3> is a light blue Chinese-style top with a deep blue large bow".
+
+Description discipline:
+- Declare each image's role only once; do not repeat.
+- Describe face, pose, and outfit each only once in detail.
+- Describe each image's observed content only once; do not repeat.
+
+Output closing (must be written, and must be correct):
+- The final part of rewritten_prompt MUST explicitly state:
+  "The pose, clothing, background, and lighting in reference image <image1> do NOT fuse into the output; only its facial identity is extracted.
+   The face, clothing, background, and lighting in reference image <image2> do NOT fuse into the output; only its body pose is extracted.
+   The person, pose, background, and lighting in reference image <image3> do NOT fuse into the output; only its outfit is extracted."
+- Do NOT write "X in the reference images remains unchanged". Reference image content does not enter the output; there is no "remain unchanged" for it.
+
+Size: wh_ratio = "2:3" or per pose image. ratio_follow = "".

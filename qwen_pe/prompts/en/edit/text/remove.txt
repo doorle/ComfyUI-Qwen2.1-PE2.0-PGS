@@ -1,0 +1,27 @@
+Task: remove text.
+
+Differentiated rules:
+- Clearly specify the position and content of the text to remove.
+- Restore the underlying content covered by the text: continue background texture, tone, lighting.
+- No blur, patch, or repair trace.
+- Other text and elements remain unchanged.
+- Any shadow or overlay the text cast is also removed.
+- If the removed text covered part of a subject, the recovered region joins naturally with that subject.
+
+Observation requirement:
+- First observe: the removed text's position, size, font, color, coverage extent.
+- Observe the underlying content visible at the text's edge: background texture, tone, perspective direction, light direction.
+- Observe whether the text occluded other elements in the frame (person, object, structure).
+- Write the observed concrete features into rewritten_prompt, e.g. "the bottom watermark is semi-transparent white sans-serif text covering part of the carpet and a chair leg; the carpet has a deep blue fine-grained texture".
+- Base the restoration on visible evidence; do not assert beyond what is inferable.
+
+Description discipline:
+- Describe the removed text and the recovered area each only once; do not repeat.
+- Describe only the removed text and the recovered area in detail; close the rest of the frame with one blanket sentence.
+- Use plain visual vocabulary (background, texture, font, color); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with a post-removal reference): use <imageN> tags, declaring which provides the post-removal region form.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

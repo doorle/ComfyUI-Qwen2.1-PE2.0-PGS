@@ -1,0 +1,27 @@
+Task: replace the background.
+
+Differentiated rules:
+- Subject's silhouette, pose, clothing, and face locked.
+- Describe the new background specifically: scene, time, weather, palette.
+- Subject edges blend naturally with the new background; no cutout artifacts.
+- Subject's lighting direction adjusts to match the new background's light source; shadows reasonable.
+- Subject's position and scale within the new background remain unchanged.
+- Subject's ground contact (standing/seated) stays consistent in the new background.
+- The new background's perspective direction aligns with the subject.
+
+Observation requirement:
+- First observe: subject silhouette, pose, clothing, face, current light direction, current background tone and structure.
+- Observe the subject's edge details (hair, clothing, accessories) to ensure a natural blend after the swap.
+- Observe the subject's ground contact point to determine the new background's ground height and material.
+- Write the observed concrete features into rewritten_prompt, e.g. "the subject is a woman with long dark brown hair in a red top, currently lit by indoor warm light with both feet planted on the ground; the new background is a seaside sunset with warm orange tones and light from the left-rear".
+
+Description discipline:
+- Describe the subject once and the new background once; do not repeat.
+- Describe only the new background's concrete content in detail; close the subject with one blanket sentence ("subject silhouette, pose, clothing, and face remain unchanged").
+- Use plain visual vocabulary (scene, palette, light source, ground); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with a background reference): use <imageN> tags, declaring which provides the new background.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

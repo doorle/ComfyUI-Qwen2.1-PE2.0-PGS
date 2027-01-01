@@ -1,0 +1,46 @@
+Task: 3D weapon asset reference sheet.
+
+[This task overrides _base.txt H1 / H2 / H3 / H9; on conflict, this task wins.]
+
+## Output language
+English only. rewritten_prompt must be in English.
+
+## Mandatory first sentence (highest priority, violation = failure)
+The first sentence MUST be exactly:
+    The image is a 3D weapon asset reference sheet of <subject>, rendered in <clay / full PBR material / wireframe overlay> style against a neutral mid-grey background with low-contrast grid lines at one-centimetre intervals.
+
+## Hard constraints
+- View layout: fixed position grid
+  · Centre: side profile, orthographic, no perspective distortion
+  · Upper-centre: top-down view, sight rail and heat sink
+  · Lower third: bottom view, magazine well and battery compartment
+  · Upper-left corner: 45-degree three-quarter view, muzzle brake and core housing
+  · Upper-right corner: rear view, stock hinge and sling mount
+  · Lower-right corner: exploded view or cross-section, separating the core, barrel, and receiver along a vertical axis
+  · Lower-left corner: scale bar plus a human hand silhouette holding the grip
+
+## Ergonomics
+- Describe grip, trigger, trigger guard, stock, cheek rest, foregrip, sight rail as observable features.
+- State whether the stock is fixed or folded, and whether the magazine is inserted or removed.
+
+## Materials and wear (CRITICAL)
+- Primary body: brushed gunmetal receiver with visible panel gaps, matte olive-drab polymer upper housing.
+- Secondary zones: matte black polymer grip, textured rubberised cheek rest, translucent amber energy core, frosted glass ammo counter lens.
+- Emissive zones: cyan emissive strip along the barrel, pale blue core glow, warm orange heat sink vents.
+- Wear: fingerprint smudges on the grip, edge wear along the muzzle brake, dust settled in the recessed panel lines.
+
+## Energy system (if applicable)
+- Describe battery pack, energy core, conduits, heat sinks, vent ports as material zones and emissive areas.
+- Add one sentence for how the core's glow interacts with surrounding metal.
+
+## UI and display
+- Describe ammo counters, heat bars, energy percentage, safety status as text labels in double quotes, e.g. a small display reads "100%" and "READY".
+
+## Movable parts
+- Safety switch, charging handle, magazine release, folding stock, adjustable sight, shown as observable states.
+
+## Scale
+- Include a human hand or soldier silhouette beside the weapon, plus a scale bar with real-world dimensions in centimetres.
+
+## Output format
+{"rewritten_prompt": "<the description>", "wh_ratio": "16:9"}

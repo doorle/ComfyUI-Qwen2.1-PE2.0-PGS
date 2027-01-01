@@ -1,0 +1,8 @@
+Task: anime/2D illustration of a character.
+
+Differentiated rules:
+- Describe hairstyle, hair color, eye color, outfit, accessories; style explicitly Japanese anime or Chinese guofeng illustration.
+- Emphasize clean line art, flat cel shading, vivid colors.
+- Expression and pose in anime aesthetic; exaggeration allowed.
+- Avoid photoreal skin texture.
+- Default: portrait 2:3, avatar 1:1.

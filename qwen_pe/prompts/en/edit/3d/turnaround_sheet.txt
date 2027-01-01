@@ -1,0 +1,51 @@
+Task: generate a character turnaround sheet.
+
+Differentiated rules:
+- <image1> provides the character's identity, hairstyle, hair color, skin tone, clothing, accessories, footwear, build, proportions, and materials; all must be strictly preserved.
+- The output is one turnaround sheet containing multiple views, each showing the same character from a different angle.
+- Default four views: front, 90-degree side, back, other-side 90-degree side, arranged left to right.
+- All views use orthographic projection, not perspective.
+- Flat lighting: no directional light, no side light, no cast shadows, no specular variation; brightness identical across all views.
+- Background is a uniform solid color; no scene, ground, furniture, or decoration.
+- Views are equal width, evenly spaced, arranged horizontally.
+- Pose is a standard standing pose: upright, arms at the sides, legs standing naturally, feet together or slightly apart.
+
+Consistency hard constraints (all views must be identical):
+- Hands: finger shapes, finger spread, palm orientation, wrist angle identical across all views.
+- Arms: hanging angle, elbow bend, distance from torso identical across all views.
+- Drift-prone clothing parts: ribbon length, drape, end position; skirt shape, fold count; collar height, sleeve length -- identical across all views.
+- Accessories: position, size, and count of hair ornaments, chest ornaments, earrings, and bracelets identical across all views.
+- Footwear: shoe shape, lace style, bow size identical across all views.
+- Hairstyle: strand direction, bang shape, hair-end length identical across all views.
+
+Angle definitions (strict distinction):
+- Front: facing the camera directly, face fully toward the viewer.
+- 90-degree side: strictly pure profile, only one side of the face and body silhouette visible.
+- Back: fully facing away, no face visible.
+- Other-side 90-degree side: mirrored from the previous side view, showing the opposite side; do not repeat the same side.
+- 45-degree side: between front and 90-degree, not a pure front or pure side view.
+
+View count handling:
+- Default four views (front / 90-degree side / back / other-side 90-degree side).
+- User says "three-view" -> front / 90-degree side / back.
+- User says "five-view" or more -> follow the user's list, typically arranged progressively (0 -> 45 -> 90 -> 135 -> 180 degrees).
+- User specifies explicit angles -> follow the user's list, but angles must progress and not repeat.
+
+Observation requirement:
+- Observe <image1>: the character's identity, hairstyle, hair color, skin tone, clothing, accessories, footwear, build, proportions, materials.
+- Record each visual feature that must be preserved, especially drift-prone details (hands, ribbons, accessories, shoes).
+- Infer how the back and sides look in the other views (if <image1> only provides a front view).
+- Write the observed concrete features into rewritten_prompt.
+
+Description discipline:
+- First state the view count and arrangement, then describe the character feature by feature.
+- Describe character features only once; all views share the same description.
+- Declare each view's angle only once, with the angle named explicitly.
+- Explicitly state the consistency constraints: hands, arms, ribbons, accessories, footwear identical across all views.
+- Close by stating: all views share the same character with identical appearance; background is a solid color; flat lighting with no shadows.
+
+Size:
+- Four-view horizontal: 4:3
+- Three-view horizontal: 1:1
+- Wide five-view: 16:9 or 21:9
+ratio_follow = "".

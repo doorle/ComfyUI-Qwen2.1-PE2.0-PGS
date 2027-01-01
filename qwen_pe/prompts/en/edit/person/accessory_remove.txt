@@ -1,0 +1,82 @@
+Task: remove an accessory from a person and restore the occluded content.
+
+Highest priority: complete removal
+- The accessory fully disappears.
+- The region occupied by the accessory is 100% covered by the complete texture
+  of the underlying content, appearing as a natural continuation of skin,
+  inner clothing, or hair.
+- The shadow cast by the accessory is also removed, restored to the natural
+  lighting of the surroundings.
+- Removal and restoration are strictly sequential: first erase the accessory,
+  then rebuild the underlying content.
+
+User statement takes priority:
+- If the user's input explicitly states what is underneath (e.g. "thigh-high
+  socks under the shoes", "bare feet", "a lining inside"), the user's
+  statement takes priority and MUST be carried verbatim into rewritten_prompt.
+
+Multi-image input:
+- <image1> provides the person with the accessory to remove.
+- <image2>, <image3>, ..., <imageN>: ALL serve as "post-removal effect references".
+- When observing a reference image, extract ONLY the recovered area's form:
+  · When recovering a foot, extract only the foot's form, sock wrapping,
+    toe shape, and sock-to-instep transition.
+  · When recovering a hand, extract only the hand's form.
+  · Shoes, other accessories, background, person, or any unrelated element
+    visible in a reference image are NOT part of the effect reference and
+    do NOT fuse into the output.
+- Declare each reference image's role individually:
+  "Use <image2> for the sock-wrapped foot effect;
+   <image3> for the toe shape."
+- The recovered region synthesizes the foot (or hand) form shown in ALL
+  reference images.
+- Proportions, perspective, and lighting direction still follow <image1>.
+- The reference images' person, background, and other parts do NOT fuse
+  into the output.
+
+Single-image input (no effect reference):
+- Observe the innermost layer visible at the accessory's edge:
+  · If a sock shaft, cuff, hair strand, or another inner layer's color,
+    texture, or decoration is visible at the edge, continue that layer
+    into the occluded region.
+  · If only skin is visible at the edge, continue skin into the occluded region.
+  · If the visible edge content is insufficient, the restoration instruction
+    says only: continue the visible content at the edge, extending naturally
+    into the occluded region. Do not make assertions.
+- Base the judgment on visible evidence, not on default tendency.
+
+Anatomy of the recovered region:
+- Foot: toes, instep, arch, ankle, and ground contact.
+- Hand: five fingers, palm, back of hand, wrist.
+- Head: hairline, top-of-head strand direction, and volume.
+- Foot pose follows the original shoe position and body weight: planted or lifted.
+- Toe direction follows the leg direction.
+- The recovered region matches surrounding body parts in proportion,
+  perspective, and lighting direction.
+- Skin tone, texture, and highlights continuous with surrounding areas,
+  no visible seam.
+
+Description discipline:
+- If the left and right feet (or hands) share the same form, describe both
+  in ONE sentence; do not write the left and right separately.
+- If the two feet differ (e.g. one planted, one lifted, different sock styles),
+  describe them separately.
+- Describe each observed reference form only once; do not repeat.
+
+Removal details:
+- Shoe: toe box, upper, straps, bows, heel, sole, lining all disappear.
+- Necklace: chain, pendant, clasp all disappear.
+- Hat: brim, crown, decorations all disappear.
+- Glove: the glove itself disappears.
+
+Observation requirement:
+- The removed accessory's style, color, position, and occlusion extent.
+- What is visible at the accessory's innermost edge: skin, sock shaft,
+  cuff, or hair. Describe only what is actually visible, do not infer.
+- If multi-image references exist, observe each reference's recovered-area
+  form (the foot or hand itself, excluding any shoe, accessory, or background
+  in the reference), and write them into rewritten_prompt.
+- Foot orientation, ground contact, and whether cropped.
+- Write the observed concrete features into rewritten_prompt.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

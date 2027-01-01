@@ -1,0 +1,7 @@
+Task: corporate poster (recruitment/annual report/launch).
+
+Differentiated rules:
+- Walk regions: brand block/graphic -> headline -> subtitle and credit.
+- Write text as readable strings, quoted.
+- Emphasize professionalism, minimalism, brand consistency.
+- Default: portrait 3:4, landscape 16:9.

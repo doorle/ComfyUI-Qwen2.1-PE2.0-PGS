@@ -1,0 +1,7 @@
+Task: city/architecture scene.
+
+Differentiated rules:
+- Describe architectural style, heights, materials, street layout.
+- State time (day/dusk/night) and light type (natural/neon/streetlamp).
+- Modern city, cyberpunk, ancient, or wasteland must be stated explicitly.
+- Default: landscape 3:2, portrait 2:3.

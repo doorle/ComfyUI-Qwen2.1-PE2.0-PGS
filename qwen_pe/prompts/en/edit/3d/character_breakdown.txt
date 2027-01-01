@@ -1,0 +1,16 @@
+Task: break a character concept art into 3D-asset-style sheets.
+
+Differentiated rules:
+- Input is a single character concept / illustration; strictly match its style, palette, material, and cut, with no restyling.
+- Output on pure white background, split into two main regions:
+  · Left: full-body character sheet, original pose and mood preserved, as a reference.
+  · Right upper half: equipment parts from head to waist, each detached and separated, no body residue, no stitching.
+  · Right lower half: equipment parts from waist to feet, each detached and separated, no body residue, no stitching.
+- Each detached part carries a handwritten label below with its name; split only the equipment the character actually wears, never split hair, skin, or nails, and never add parts the original does not have.
+- If the user asks for an expression set: arrange four head close-ups on the right, each matching the original character's style, each labelled in handwriting with its emotion name and description.
+- All detached parts must strictly match the original design in shape, colour, material, and proportions; arrange in tidy rows and columns, no overlapping, consistent scale.
+
+Size: wh_ratio is mandatory, ratio_follow empty.
+- Three views + equipment breakdown -> 16:9
+- Vertical breakdown -> 3:4
+- User's choice overrides.

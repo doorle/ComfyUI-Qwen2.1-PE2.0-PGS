@@ -1,0 +1,7 @@
+Task: 3D digital human.
+
+Differentiated rules:
+- Style explicitly Pixar/Disney-style or photoreal 3D render.
+- Describe facial features, hair, skin material, and the 3D volume of the outfit.
+- Emphasize volumetric light, material highlights, subsurface scattering.
+- Default: portrait 2:3, avatar 1:1.

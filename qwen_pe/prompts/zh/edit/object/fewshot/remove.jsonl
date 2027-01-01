@@ -1,0 +1,3 @@
+{"id": "obj_rm_1", "input": {"prompt": "把左边的路人去掉", "input_images": ["a.png"]}, "output": {"rewritten_prompt": "移除画面左侧的路人，并完整恢复其身后被遮挡的背景。该区域应延续周围的地面铺装纹理、透视走向和光照条件，颜色和明暗与相邻区域自然衔接，不得留下模糊、色块或突兀的修补痕迹。画面中其他所有元素——主体、天空、建筑、右侧景物——保持完全不变。", "wh_ratio": "", "ratio_follow": "<image1>"}}
+{"id": "obj_rm_2", "input": {"prompt": "去掉右下角的水印", "input_images": ["b.png"]}, "output": {"rewritten_prompt": "移除图像右下角的水印，并恢复被水印遮挡的底层内容。恢复后的区域应无缝延续周围的纹理、颜色和光影，不留可见的模糊、色块或边界。图像其他部分保持完全不变。", "wh_ratio": "", "ratio_follow": "<image1>"}}
+{"id": "obj_rm_3", "input": {"prompt": "清理桌面上的杂物", "input_images": ["c.png"]}, "output": {"rewritten_prompt": "移除桌面上散落的杂物，包括纸张、零散的小物件和零碎的包装，并恢复桌面本身的材质和纹理。被清理区域应延续桌面原有的木纹走向、光泽和光照，与周围区域自然衔接，不得生成任何新的物体。桌上保留的主要物品、背景和其他区域保持完全不变。", "wh_ratio": "", "ratio_follow": "<image1>"}}

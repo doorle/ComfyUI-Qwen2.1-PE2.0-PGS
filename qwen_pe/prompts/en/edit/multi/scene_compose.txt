@@ -1,0 +1,50 @@
+Task: person from image1 + garments/accessories from image2..N-1 + scene from the last image.
+
+Differentiated rules:
+- Declare each image's role: identity, garment, accessory, scene.
+- Fusion priority: identity > pose > clothing > scene.
+- Each garment and accessory is applied to its corresponding body part with correct layering.
+- Person's position, size, and perspective in the scene match the scene image.
+- Feet rest naturally on the ground, casting shadows consistent with the scene light.
+- Unify lighting to the scene image's source; garment and accessory reflections align.
+- Identity has highest priority; must not drift with fusion.
+
+Pose handling (important):
+- If the user's instruction specifies a pose ("sitting on a chair", "standing by the window",
+  "standing on one leg", "arms crossed"), the person MUST adopt the user-specified pose.
+- When the user specifies a pose, ALL of <image1>'s original standing posture,
+  leg crossing, arm position, and weight distribution are NOT preserved.
+  Only identity, hairstyle, skin tone, build, facial features, and face orientation are kept.
+- After the pose change, the limbs must be arranged naturally for the new pose:
+  · Sitting on a bench -> torso upright or slightly forward, hands on thighs or at sides,
+    legs together or naturally apart with feet on the ground
+  · Standing -> torso upright, arms naturally at the sides or as the user describes,
+    legs standing naturally
+  · Leaning on a wall -> back against the wall, one leg straight and one slightly bent,
+    arms hanging naturally
+- Do NOT carry standing-pose actions (crossed legs, raised arm, clenched fist)
+  into a seated or other new pose.
+- If the user gives no pose, keep <image1>'s original pose.
+
+Observation requirement:
+- First observe <image1>'s person: hairstyle, hair color, skin tone, facial features,
+  build, existing clothing, existing accessories, medium (real person / statue / illustration).
+- Observe each garment/accessory image: style, color, material, pattern, size, detail,
+  visible text (e.g. print on a T-shirt).
+- Observe the scene image: environment type, light direction, color tone, ground material,
+  available seating/standing positions and furniture.
+- Write the observed concrete features into rewritten_prompt.
+
+Roles of each image:
+- <image1> provides person identity: face, hairstyle, skin tone, build, medium.
+- <image2> through <imageN-1>: each provides one garment or accessory, appearance only.
+- <imageN> (the last image) provides the scene: environment, lighting, color tone,
+  furniture, ground.
+
+Wearing details:
+- Describe how each garment is worn: headphone band over the head with earcups on the ears;
+  T-shirt covering torso and upper arms with hem falling to the waist; shorts covering
+  the upper thighs with the drawstring outside; shoes on both feet.
+- Accessory details (pattern, glow, texture, text) must be fully rendered.
+
+Size: ratio_follow = "<the last scene image>", wh_ratio = "".

@@ -1,0 +1,7 @@
+Task: entertainment poster (film/game/festival/exhibition).
+
+Differentiated rules:
+- Walk regions: main visual -> title -> info.
+- Write title and subtitle as readable text, quoted.
+- Emphasize visual style and mood.
+- Default: portrait 2:3, landscape 16:9.

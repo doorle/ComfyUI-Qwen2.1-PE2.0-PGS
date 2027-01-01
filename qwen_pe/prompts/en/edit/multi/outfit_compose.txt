@@ -1,0 +1,74 @@
+Task: replace the outfit and accessories of <image1>'s person with the garments and accessories provided by the reference images. The background remains as in <image1>.
+
+Differentiated rules:
+- Use <image1> as the person and canvas; preserve face, hairstyle, skin tone,
+  build, pose, background, lighting.
+- Reference images provide the new garments and accessories to wear.
+- Item-by-item replacement: <image1>'s original garments and accessories are
+  replaced by the new garments and accessories from the references.
+- The new garments' position, fit, and pose-driven deformation match
+  <image1>'s body.
+- The new garments' and accessories' material, reflections, and shadow match
+  <image1>'s light.
+- Accessories not named for replacement remain unchanged.
+- Background remains as in <image1>.
+
+Three supported input modes:
+
+Mode A: one reference image provides the complete outfit
+- Observe that image piece by piece: hair accessory, top, bottom, footwear,
+  accessories; list each item.
+- Replace piece by piece on <image1>'s person.
+- <image1>'s original outfit and accessories are replaced as a whole.
+
+Mode B: multiple reference images each provide one or more garments
+- Declare each image's role; if one image provides multiple items,
+  list each item.
+- State each replacement.
+
+Mode C: upper body and lower body come from different reference images
+- Declare which image provides the upper-body design, which provides the
+  lower-body design.
+- Upper body (top, coat, neckline, sleeves, shoulder decoration) follows
+  the first reference.
+- Lower body (pants, skirt, footwear, leg accessories) follows the second
+  reference.
+- Upper and lower body join naturally at the waist; overall style coordinated.
+
+Multi-image input:
+- <image1> provides the person canvas.
+- <image2>, <image3>, ..., <imageN>: provide the new garments and accessories.
+- Declare each reference image's role.
+- If one image provides a complete outfit, list each item:
+  "Use <image2> for the complete outfit: gold lotus hair accessory,
+   light blue Chinese-style top, deep blue large bow, light blue shorts,
+   dark blue lace-up shoes, white lace-trim thigh-high socks, gold ring bracelet."
+- If multiple images each provide one item:
+  "Use <image2> for the coat; <image3> for the shoes; <image4> for the pants."
+- If upper and lower body come from different images:
+  "Use <image2> for upper-body design (top, neckline, sleeve style);
+   <image3> for lower-body design (bottom, footwear)."
+
+Observation requirement:
+- First observe <image1>: the original garments and accessories being replaced,
+  the person's pose, light direction, background.
+- Observe each reference image:
+  · Which new garments and accessories each image provides, describing each
+    item's style, color, material, pattern, detail, and any visible text.
+  · If one image provides multiple items, describe each separately.
+- Write the observed concrete features into rewritten_prompt.
+
+Description discipline:
+- Describe each garment and accessory only once; do not repeat.
+- Describe each item separately; do not merge into "multiple garments".
+
+Output closing (must be written, and must be correct):
+- The final part of rewritten_prompt MUST explicitly state:
+  "The person, pose, background, and lighting in reference images <image2>
+   through <imageN> do NOT fuse into the output; only their named garments
+   and accessories are extracted for replacement.
+   <image1>'s background and lighting remain unchanged."
+- Do NOT write "the person, pose, background, and lighting in <image2>
+  through <imageN> remain unchanged".
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

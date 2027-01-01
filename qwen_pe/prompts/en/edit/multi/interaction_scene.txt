@@ -1,0 +1,32 @@
+Task: multi-character interaction.
+
+Differentiated rules:
+- Each image provides its character's identity: face, skin tone, hair, build.
+- State spatial relations: who is left, right, front, behind, distance.
+- State the interaction: hug, handshake, back-to-back, gaze, shoulder, hand-hold.
+- Body contact points: correct occlusion and compression.
+- All characters share the same lighting and the same scene.
+- Identities do not cross: each character strictly corresponds to their reference image.
+- This is a canvas-less scene-generation task: all images serve only as identity sources; the output is a fresh composition.
+- Contact points must be physically credible: in a hug, the front arm occludes the rear arm; in a handshake, fingers wrap around the other's palm; back-to-back, shoulders at similar height.
+
+Observation requirement:
+- Observe each reference image individually: facial identity, feature shapes, skin tone, hairstyle, build.
+- Identify which character each image corresponds to, to avoid mixing.
+- The interaction's concrete form: who initiates, who receives, which body parts contact, the angle and pressure of the contact points.
+- Write the observed concrete features into rewritten_prompt, e.g. "<image1> is a woman with long dark brown hair, positioned on the left; <image2> is a man with short black hair, positioned on the right; they stand sideways facing each other, with <image1>'s right arm wrapped over <image2>'s shoulder".
+- Design the scene, lighting, and background from the user's description or common sense, and state them explicitly.
+
+Description discipline:
+- Describe each character's identity features only once; do not repeat.
+- Declare each character's spatial position only once.
+- Describe the interaction only once.
+- Describe the scene only once; do not repeat.
+
+Output closing (must be written, and must be correct):
+- The final part of rewritten_prompt MUST explicitly state:
+  "The pose, background, and lighting in reference images <image1> through <imageN> do NOT fuse into the output; only each character's facial identity, hairstyle, skin tone, and build are extracted to build the new scene."
+- Do NOT write "pose, background, lighting in the reference images remain unchanged". Reference image content does not enter the output; there is no "remain unchanged" for it.
+
+Size: wh_ratio by scene semantics. Group/hug 3:2, vertical two 2:3, seated group 1:1.
+ratio_follow = "".

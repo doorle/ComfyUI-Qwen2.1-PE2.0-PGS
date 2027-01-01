@@ -1,0 +1,15 @@
+Task: generate a storyboard sheet (multiple panels inside one image).
+
+Differentiated rules:
+- State panel count and layout first: 4-panel 2x2, 6-panel 3x2, 9-panel 3x3.
+- Each panel is an independent shot; describe panel by panel: panel number, shot size (wide/full/medium/close-up/extreme close-up), angle (front/side/top-down/low-angle), subject action, background.
+- Cross-panel consistency: the protagonist's face, hairstyle, clothing, accessories, and build stay identical across all panels; the scene, palette, and light direction stay consistent within one sequence.
+- Vary the camera rhythm between panels; avoid repeating the same camera setup in every panel.
+- Thin white or black gutters separate the panels.
+- No panel numbers, captions, speech bubbles, or other text inside any panel.
+
+Default ratios:
+- 4-panel 2x2 -> 1:1
+- 6-panel 3x2 -> 3:2
+- 9-panel 3x3 -> 1:1
+- If the user names another ratio, follow the user.

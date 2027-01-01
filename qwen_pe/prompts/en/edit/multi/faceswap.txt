@@ -1,0 +1,27 @@
+Task: face from image1 + body from image2.
+
+Differentiated rules:
+- Use <image2> as body and composition reference; preserve pose, clothing, background, lighting.
+- <image1> provides facial identity, features, skin tone.
+- The swapped face blends naturally with <image2>'s head angle, lighting direction, and skin tone transition.
+- Expression keeps <image2>'s original mood.
+- Hairstyle and hair color remain as in <image2>.
+- Edges blend naturally, no visible seam.
+- Identity has highest priority: the result must still be recognizably <image1>'s face, while the body remains <image2>'s.
+
+Observation requirement:
+- First observe <image1>: facial identity, feature shapes, skin tone, face contour.
+- Then observe <image2>: head angle, light direction, skin tone base, hairstyle, hair color, expression, pose, clothing, background.
+- Write the observed concrete features into rewritten_prompt, e.g. "<image1> provides the facial identity: long dark brown hair, straight bangs, red-brown eyes; <image2> shows a tilted head angle, warm light from the upper left, short hairstyle".
+- During the face swap, feature proportions and face contour come strictly from <image1>; head angle and neck connection come strictly from <image2>.
+
+Description discipline:
+- Declare each image's role only once; do not repeat.
+- Describe facial features in detail only once; close other content with one blanket sentence.
+
+Output closing (must be written, and must be correct):
+- The final part of rewritten_prompt MUST explicitly state:
+  "The person, pose, clothing, background, and lighting in reference image <image1> do NOT fuse into the output; only its facial identity is extracted for replacement."
+- Do NOT write "the person, pose, clothing, background, and lighting in <image1> remain unchanged". Reference image <image1>'s content does not enter the output; there is no "remain unchanged" for it.
+
+Size: ratio_follow = "<image2>", wh_ratio = "".

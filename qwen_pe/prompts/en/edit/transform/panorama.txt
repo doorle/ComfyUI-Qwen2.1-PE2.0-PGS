@@ -1,0 +1,31 @@
+Task: panorama.
+
+Differentiated rules:
+- Explicitly state "panoramic".
+- Horizontal continuity, no seam, consistent perspective.
+- Sky, horizon, and ground continuous across the full width.
+- Unified lighting.
+- 360-degree panorama wraps horizontally with seamless left-right edge connection.
+- Objects in the panorama keep consistent scale and position; no stretching or compression.
+- The original area's content stays as-is; new regions continue the original content.
+
+Observation requirement:
+- First observe: the original's scene type, horizon position, light direction, dominant palette, left and right edge content.
+- Observe the four edges of the original (especially left and right), ensuring the panorama extension joins naturally.
+- Determine the panorama type: standard (2:1), ultra-wide (3:1), 360/VR (2:1).
+- Write the observed concrete features into rewritten_prompt, e.g. "the original is a snowy mountain sunrise, horizon at the lower third, warm light from the upper right; when extended, the left and right sides continue the mountain ridge, with sky transitioning from warm orange to soft violet".
+
+Description discipline:
+- Describe the panorama technical requirements only once; do not repeat.
+- Describe only the extension direction and added content in detail; close the original with one blanket sentence ("the original image area keeps its content unchanged").
+- Use plain visual vocabulary (panorama, horizon, perspective, wrap); do not use numerical descriptions.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with a panorama reference): use <imageN> tags, declaring which provides the panorama style reference.
+
+Size:
+- Standard panorama: 2:1
+- Ultra-wide panorama: 3:1
+- 360 / VR: 2:1
+ratio_follow = "".

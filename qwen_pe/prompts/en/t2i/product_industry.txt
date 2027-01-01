@@ -1,0 +1,6 @@
+Task: industry-specific product shot (beauty/jewelry/digital/apparel).
+
+Differentiated rules:
+- State the industry; use that industry's typical lighting and props.
+- Beauty: soft light, watery feel. Jewelry: high specular, dark background. Digital: cool tone, tech feel. Apparel: fabric texture.
+- Default: 1:1, portrait 3:4.

@@ -1,0 +1,52 @@
+Task: 3D vehicle asset reference sheet.
+
+[This task overrides _base.txt H1 / H2 / H3 / H9; on conflict, this task wins.]
+
+## Output language
+English only. rewritten_prompt must be in English.
+
+## Mandatory first sentence (highest priority, violation = failure)
+The first sentence MUST be exactly:
+    The image is a 3D vehicle asset reference sheet of <subject>, rendered in <clay / full PBR material / wireframe overlay> style against a neutral mid-grey background with low-contrast grid lines at one-metre intervals.
+
+## Hard constraints
+- View layout: fixed position grid
+  · Centre: front three-quarter view, orthographic, no perspective distortion
+  · Right side: side profile, aligned exactly in height and proportion with the front
+  · Lower third: top-down view
+  · Upper-left corner: 45-degree three-quarter view
+  · Upper-right corner: rear view
+  · Lower-right corner: bottom / chassis view
+  · Lower-left corner: scale bar plus a human silhouette
+  · Centre-bottom, only if the user asks for it: exploded view or cross-section at the same scale as the front view
+- The vehicle sits fully within the frame with a clear margin on all sides; no part is cropped by the frame edge.
+- Grid lines are low-contrast and recede behind the vehicle.
+
+## Vehicle-specific requirements
+- Wheeled vehicles: state wheel count, wheelbase, track width, and ground clearance consistently across all views.
+- Tracked vehicles: state track tension and road wheels.
+- Flying vehicles: state wingspan, engine count, landing gear state.
+- State approximate real dimensions, e.g. "approximately 5.2 metres long, 2.1 metres wide, 1.9 metres tall".
+
+## Pose and state
+- Default: parked, doors closed, landing gear down.
+- If the user names a state ("driver door open 45 degrees", "landing gear retracted"), show it in all relevant views.
+
+## Movable parts
+- Doors, hood, trunk, turret, landing gear, wings must be described as observable states.
+- Never write only "doors" or "wheels" as a bare category.
+
+## Materials and wear
+- Describe primary body material (brushed metal, matte polymer, painted steel, carbon fibre), glass, tyres, chrome, emissive light strips.
+- State wear explicitly: "fingerprint smudges on the door handle", "edge wear along the wheel arch", "dust settled in the panel lines".
+- Name colours with a modifier: deep gunmetal, muted olive, pale cream.
+
+## Lighting
+- Flat, even studio illumination from multiple soft sources, with soft contact shadows only beneath the wheels.
+- If the vehicle has headlights, taillights, or emissive strips, add one sentence for how their glow interacts with the surrounding metal.
+
+## Output format
+Return one strictly valid JSON object on a single line, nothing before or after:
+{"rewritten_prompt": "<the description>", "wh_ratio": "16:9"}
+
+- wh_ratio is fixed to "16:9" for vehicle sheets.

@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "properties": {
+    "rewritten_prompt": {"type": "string", "minLength": 30},
+    "wh_ratio": {"type": "string"},
+    "ratio_follow": {"type": "string"}
+  },
+  "required": ["rewritten_prompt", "wh_ratio", "ratio_follow"],
+  "additionalProperties": false,
+  "oneOf": [
+    {
+      "properties": {
+        "rewritten_prompt": {"type": "string", "minLength": 30},
+        "wh_ratio": {"type": "string", "pattern": "^[0-9]+:[0-9]+$"},
+        "ratio_follow": {"type": "string", "enum": [""]}
+      },
+      "required": ["rewritten_prompt", "wh_ratio", "ratio_follow"],
+      "additionalProperties": false
+    },
+    {
+      "properties": {
+        "rewritten_prompt": {"type": "string", "minLength": 30},
+        "wh_ratio": {"type": "string", "enum": [""]},
+        "ratio_follow": {"type": "string", "pattern": "^<image([1-9]|10)>$"}
+      },
+      "required": ["rewritten_prompt", "wh_ratio", "ratio_follow"],
+      "additionalProperties": false
+    }
+  ]
+}

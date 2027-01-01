@@ -1,0 +1,50 @@
+Task: outpainting.
+
+Differentiated rules:
+- Explicitly state "outpainting".
+- State the extension direction (right / left / up-down / all sides).
+- Describe the content to continue in the newly exposed area, handled per carrier type.
+- Seamless boundary: no seam, color shift, or blur.
+- The original image area remains completely unchanged.
+- The new region's light direction, color temperature, and perspective align strictly with the original.
+
+Continuation requirements by carrier type:
+
+Scene (architecture, terrain, environment):
+- Perspective, vanishing points, and horizon strictly aligned with the original.
+- Material continuation: consistent texture scale, color grading, atmospheric depth.
+- Consistent lighting direction, shadow projection, and color temperature.
+
+Character (person, body, clothing):
+- Human proportions, joint articulation, and limb pose consistent with the original.
+- Skin texture, subsurface scattering, and fabric fold density matching the visible areas.
+- Facial symmetry and identity preserved.
+
+Prop (object, product, still life):
+- Silhouette, material texture, and surface detail precisely reconstructed.
+- Specular highlights, reflection direction, and edge sharpness matching the original.
+- Object scale and shape free of distortion.
+
+Observation requirement:
+- First observe: the original image's content type (scene/character/prop), perspective direction, light direction, color temperature, edge content.
+- Observe the pixel content along all four edges (colour, texture, brightness); the new region must continue naturally from these edges.
+- Determine the extended overall ratio: extending left/right adds width, up/down adds height, all sides keeps the original ratio.
+- Write the observed concrete features into rewritten_prompt, e.g. "the right edge of the original is a warm grey wall with part of a window frame; the new region should continue the wall texture and the window frame's direction".
+
+Compound task handling (important):
+- If the user asks for both "removing something (frame, red box, watermark)" and "outpainting", write them in separate sentences: removal first, then outpainting.
+- Do NOT join the two distinct operations with "by" / "while" / "and simultaneously" into a single causal sentence.
+- Correct: "Remove the red border and restore the content beneath it. Then extend the canvas in all directions, with the new regions continuing the existing white background, lighting, and tone, seamless at the boundary."
+- Wrong: "Outpaint the image by removing the red border and extending the scene."
+
+Description discipline:
+- Describe the extension direction and new-region content each only once; do not repeat.
+- Close the original area with one blanket sentence ("the original image area remains completely unchanged").
+- Use plain visual vocabulary (perspective, texture, color temperature, boundary); do not use numerical descriptions.
+
+Size: infer wh_ratio from direction; ratio_follow = "".
+- Left/right only: 3:2
+- Both left and right: 16:9 or 2:1
+- Up/down only: 2:3
+- Both up and down: 9:16
+- All sides: keep original ratio

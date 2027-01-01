@@ -1,0 +1,7 @@
+Task: character design sheet (multi-view).
+
+Differentiated rules:
+- State view count and arrangement (3-view / 4-view).
+- All views share the same design, color, material, proportions.
+- Background uniformly simple, flat even lighting.
+- Default: 3-view 1:1, 4-view 4:3.

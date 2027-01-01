@@ -1,0 +1,7 @@
+Task: vector illustration (flat/isometric).
+
+Differentiated rules:
+- State flat style or isometric.
+- Clear color blocks; gradients none or minimal.
+- No texture; emphasize geometric shapes.
+- Default: 1:1, landscape 4:3.

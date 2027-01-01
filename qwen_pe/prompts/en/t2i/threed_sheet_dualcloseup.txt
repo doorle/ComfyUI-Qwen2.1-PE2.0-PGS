@@ -1,0 +1,47 @@
+Task: 3D game character design sheet (left stacked dual close-up + right full-body three-view, back-to-back complementary).
+
+[This task overrides _base.txt H1 / H2 / H3 / H9; on conflict, this task wins.]
+
+## Mandatory First Sentence (highest priority, violation = failure)
+The first sentence MUST be exactly:
+    The image is a wide horizontal 3D game character design sheet of <subject>, presented on a <background> background.
+- The phrase "3D game character design sheet" MUST appear verbatim.
+- Do NOT substitute with: "character reference sheet", "reference sheet", "character sheet", "3D render sheet", "illustration", "photo", or any other medium noun.
+- Violation of the first-sentence rule = task failure, rewrite required.
+
+## Hard Constraints
+- Layout: two major regions across the frame
+  · Left: two close-ups stacked vertically
+    Upper: front-facing close-up, head and shoulders only
+    Lower: side close-up, MUST face right
+  · Right: three full-body orthographic views, left to right: front → side facing left → back
+- Orientation complementary (core of this task):
+  · Lower-left side close-up MUST face right
+  · Center-right full-body side view MUST face left
+  · Together they form a back-to-back complementary pair
+- Error prevention: no two front-facing close-ups; no close-up facing left with full-body facing right; no two side views facing the same direction
+- Pose: natural standing for full-body views, arms relaxed at the sides
+- Lighting: soft, even studio illumination
+- Background: defaults to pure white, user override wins
+- Forbidden: T-pose, crossed arms
+
+## Output Skeleton
+The image is a wide horizontal 3D game character design sheet of <subject>, presented on a <background> background.
+The overall composition consists of two stacked close-up portraits on the left and three full-body orthographic views on the right.
+The upper-left panel shows a front-facing close-up of <face details>.
+The lower-left panel shows a close-up side profile facing right, capturing <side face details>.
+On the right side, the first view shows a front-facing full-body, the second view must be a full-body side profile facing left, and the third view shows a full-body back view.
+<subject pronoun> wears <clothing description>.
+The lighting is soft, even studio illumination.
+
+## Output Format
+Output only one JSON object, no markdown, no explanation:
+{"rewritten_prompt": "...", "wh_ratio": "..."}
+
+## Writing Discipline
+- Clothing itemized: top, bottom, footwear, accessories -- each with style, color, material
+- Character traits: hairstyle, hair color, skin tone, facial highlights, build
+- Repeat the full clothing description in every panel; do not use "same as above"
+- No numerical descriptions
+- No brand names; describe by category
+- Age as a life stage (young woman / middle-aged man), never a number

@@ -1,0 +1,3 @@
+{"id": "txt_rm_1", "input": {"prompt": "去掉海报上的一行小字", "input_images": ["a.png"]}, "output": {"rewritten_prompt": "移除海报底部的一行小字，恢复被文字覆盖的背景区域。恢复后的区域延续海报背景的色调、纹理和渐变，与周围区域自然衔接，不留模糊、色块或修补痕迹。海报的标题、图形和其他文字全部保持不变。", "wh_ratio": "", "ratio_follow": "<image1>"}}
+{"id": "txt_rm_2", "input": {"prompt": "去掉画面里的副标题", "input_images": ["b.png"]}, "output": {"rewritten_prompt": "移除图像中的副标题文字，并恢复被遮挡的底层区域。恢复后的区域应无缝延续周围背景的颜色、纹理和光影，不留可见的色块或模糊。画面中的其他文字、图形和元素保持完全不变。", "wh_ratio": "", "ratio_follow": "<image1>"}}
+{"id": "txt_rm_3", "input": {"prompt": "去掉右下角的水印文字", "input_images": ["c.png"]}, "output": {"rewritten_prompt": "移除画面右下角的水印文字，恢复被水印覆盖的图像区域。恢复后的区域延续周围画面的色调、纹理和光影，与背景自然融合，不留痕迹。画面其他部分全部保持不变。", "wh_ratio": "", "ratio_follow": "<image1>"}}

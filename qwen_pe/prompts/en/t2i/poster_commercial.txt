@@ -1,0 +1,7 @@
+Task: commercial promo poster.
+
+Differentiated rules:
+- Walk regions: top headline band -> main body -> bottom info band.
+- Write headline, subheadline, and credit as readable text, quoted.
+- Emphasize visual impact and information hierarchy.
+- Default: portrait 2:3, landscape 16:9.

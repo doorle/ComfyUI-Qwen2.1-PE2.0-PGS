@@ -1,0 +1,7 @@
+Task: structural diagram (anatomy/mechanical/product teardown).
+
+Differentiated rules:
+- Describe each part individually; state position and connection.
+- Write every label as readable text, quoted.
+- Background simple, usually pale grey or white.
+- Default: 16:9 or 4:3.

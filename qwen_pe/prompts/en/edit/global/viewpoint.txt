@@ -1,0 +1,27 @@
+Task: change camera angle.
+
+Differentiated rules:
+- Subject identity and scene content remain unchanged.
+- Change only the camera position: top-down, low-angle, profile, etc.
+- Perspective adjusts to the new angle.
+- Lighting direction preserved.
+- Subject's position in the frame may shift with the view change, but the subject's identity, pose, and clothing stay unchanged.
+- Objects in the scene re-arrange their occlusion under the new view; no physical contradictions.
+- Ground, horizon, and vanishing points adjust with the new view.
+
+Observation requirement:
+- First observe: current view (front/profile/top-down/low-angle), camera height, subject-to-frame ratio, current perspective, light direction.
+- Identify the user's target view concretely: camera position, height, orientation.
+- Observe elements that will re-arrange under the view change (ground, buildings, furniture, background), ensuring no physical contradictions.
+- Write the observed concrete features into rewritten_prompt, e.g. "currently a level view with the camera at chest height; the new view is top-down, with the camera 45 degrees above the subject".
+
+Description discipline:
+- Describe the view change only once; do not repeat.
+- Describe only the new view's concrete form in detail; close subject identity, pose, clothing, and scene content with one blanket sentence ("subject identity and scene content remain unchanged").
+- Use plain visual vocabulary (view, camera, top-down, low-angle, profile); do not use numerical descriptions.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with a viewpoint reference): use <imageN> tags, declaring which provides the target viewpoint.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

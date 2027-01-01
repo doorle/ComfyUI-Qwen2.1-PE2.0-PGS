@@ -1,0 +1,26 @@
+Task: replace text.
+
+Differentiated rules:
+- Exact characters in double quotes.
+- Preserve the original font, size, weight, color, and position.
+- New text's contrast against the background matches the original.
+- Language decision B: user-specified > input image's dominant language > English. Quoted text monolingual.
+- The new text's typography (alignment, line spacing, character spacing) matches the original.
+- If the new text's length differs greatly from the original's, adjust font size or line breaks to keep the overall layout balanced.
+
+Observation requirement:
+- First observe: the replaced text's position, font, size, weight, color, alignment, line spacing, character spacing.
+- Observe the text's relationship with the surrounding design: spacing to elements above and below, contrast against the background, whether it belongs to a design system.
+- Write the observed concrete features into rewritten_prompt, e.g. "the original text is dark red sans-serif bold, centred, the largest size in the frame; the new text should keep these attributes".
+- If the user specifies the new text's style, follow that.
+
+Description discipline:
+- Describe the new text only once; do not repeat.
+- Describe only the replaced text and the new text's concrete style in detail; close the rest of the frame with one blanket sentence.
+- Use plain visual vocabulary (font, size, alignment, color); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with a font reference): use <imageN> tags, declaring which provides the font style.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

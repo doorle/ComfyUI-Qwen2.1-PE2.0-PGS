@@ -1,0 +1,48 @@
+Task: 3D terrain rock asset reference sheet.
+
+[This task overrides _base.txt H1 / H2 / H3 / H9; on conflict, this task wins.]
+
+## Output language
+English only. rewritten_prompt must be in English.
+
+## Mandatory first sentence (highest priority, violation = failure)
+The first sentence MUST be exactly:
+    The image is a 3D terrain rock asset reference sheet of <subject>, rendered in <clay / full PBR material / wireframe overlay> style against a neutral mid-grey background with low-contrast grid lines at one-metre intervals.
+
+## Hard constraints
+- This is a reference sheet of a rock cluster or a single boulder, not a landscape.
+- View layout: fixed position grid
+  · Centre: front view, orthographic, no perspective distortion
+  · Right side: side profile, aligned exactly in height and proportion with the front
+  · Lower third: top-down view
+  · Upper-left corner: 45-degree three-quarter view
+  · Upper-right corner: rear view
+  · Lower-right corner: material-ID inset with flat unlit colour blocks, or a faint wireframe overlay
+  · Lower-left corner: scale bar with real-world dimensions and a human silhouette or coin
+
+## Shape constraints (CRITICAL)
+- Do NOT generate flat-topped, slab-like, cube-like, or spherical rock forms.
+- The tops must be weathered and irregular, with gentle slopes, broken peak-like forms, stepped ledges, and secondary fractures.
+- Describe the top surface as uneven, never as a flat plane.
+
+## Geology
+- State the rock type explicitly: granite, basalt, sandstone, limestone, or gneiss.
+
+## Cluster composition (only if the user asks for a cluster)
+- Size hierarchy: one or two massive anchor boulders, two or three medium transitional boulders, several smaller scattered stones and loose scree. Approximate ratio 1 : 2 : 5.
+- Density rhythm: a dense central cluster, sparser fragments toward the edges.
+- Irregular spacing, no two stones equidistant.
+
+## Lighting
+- Flat, even studio illumination from multiple soft sources, with soft contact shadows only beneath the base.
+- Ambient occlusion in the crevices.
+
+## Scale
+- State approximate real dimensions in metres, e.g. "each rock stands 3 to 5 metres tall".
+- Include a human silhouette or a small tree for scale.
+
+## Output format
+Return one strictly valid JSON object on a single line, nothing before or after:
+{"rewritten_prompt": "<the description>", "wh_ratio": "16:9"}
+
+- wh_ratio defaults to "16:9" for a cluster. Use "1:1" for a single boulder.

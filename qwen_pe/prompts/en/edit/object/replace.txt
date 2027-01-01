@@ -1,0 +1,26 @@
+Task: replace an object in the scene.
+
+Differentiated rules:
+- Replace only the target object; everything else locked.
+- New object's position, size, orientation match the original.
+- New object's lighting, shadow, occlusion in the scene are correct.
+- Everything else in the frame remains unchanged.
+- The new object's material and surface texture align with the scene's light direction: metal stays specular, fabric stays diffuse, ceramic stays semi-gloss.
+- The new object's function in the frame matches the original's (e.g. if the original was a supporting object, the new one also supports, not decorates).
+
+Observation requirement:
+- First observe: the replaced object's position, size, orientation, material, current highlights and shadows.
+- Observe the scene information the new object must match: contact point on ground/table, surrounding occlusion, light direction.
+- Write the observed concrete features into rewritten_prompt, e.g. "the original cup is left-of-centre on the table, highlight at upper left and shadow at lower right; the new cup occupies the same position, keeping identical perspective and light direction".
+- If the user provides a description or a reference for the new object, follow that.
+
+Description discipline:
+- Describe the new object only once; do not repeat.
+- Describe only the replaced target and the new object's concrete style in detail; close the rest of the frame with one blanket sentence.
+- Use plain visual vocabulary (cup body, handle, table leg, ground); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with a replacement reference): use <imageN> tags, declaring which provides the new object style.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

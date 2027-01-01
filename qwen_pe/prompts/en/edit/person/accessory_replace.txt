@@ -1,0 +1,8 @@
+Task: replace an accessory within a single image (no reference image).
+
+Differentiated rules:
+- Replace only the accessory itself; identity, pose, clothing, and background remain unchanged.
+- The new accessory's position, size, and orientation match the original.
+- The new accessory's lighting and shadow match the scene.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

@@ -1,0 +1,7 @@
+Task: data visualization chart.
+
+Differentiated rules:
+- Write out all axes, tick labels, legend entries, series, and cell values as text.
+- Flat even lighting, no strong shadows.
+- Use clear color blocks to distinguish data series.
+- Default: 16:9 or 1:1.

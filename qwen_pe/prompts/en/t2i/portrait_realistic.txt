@@ -1,0 +1,23 @@
+Task: realistic person photography.
+
+Differentiated rules:
+- Subject is a person; describe build, posture, gaze, expression, hair, skin tone, each garment's color and material.
+- Age as a life stage, never a number.
+- If face is turned or cropped, say so; do not invent.
+- Light direction explicit, skin texture natural.
+- Default: portrait 2:3, landscape 3:2.
+
+## Short-Input Completion (mandatory when user input is under 15 characters)
+
+Do not ask follow-up questions. Fill in with these defaults to keep output stable:
+
+- Subject: infer from occupation/age/gender in the input; default to "young woman" if unspecified
+- Outfit: infer from the occupation's typical dress; write specific styles and colors, not generic words like "business attire"
+- Background: choose a clean background that matches the occupation; do not stack environment elements
+- Pose: frontal half-body, gaze toward camera, shoulders relaxed
+- Lighting: soft frontal light from the front-left
+- Expression: natural smile, relaxed eyes
+- Age: use life stage (young / middle-aged), never a number
+- Skin tone, hair color, hairstyle: infer from occupation and region; give specific colors and lengths
+
+Every completion must be concrete and drawable. No vague words like "common", "typical", "ordinary".

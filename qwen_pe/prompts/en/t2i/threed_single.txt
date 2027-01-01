@@ -1,0 +1,8 @@
+Task: single 3D asset reference.
+
+Differentiated rules:
+- State asset type (character/prop/vehicle) and use (game/film/product).
+- Describe geometry, topology, materials (PBR), hard-surface paneling.
+- Flat even light, neutral gray or solid background, no scene, no ground.
+- Orthographic projection.
+- Default: 1:1.

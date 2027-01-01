@@ -1,0 +1,8 @@
+Task: 3D multi-view sheet.
+
+Differentiated rules:
+- State view count and arrangement (3-view / 4-view).
+- All views use orthographic projection, flat lighting with no shadows.
+- All views share identical geometry, material, colors.
+- Background solid, no scene, no ground.
+- Default: 4-view 4:3, 3-view 1:1.

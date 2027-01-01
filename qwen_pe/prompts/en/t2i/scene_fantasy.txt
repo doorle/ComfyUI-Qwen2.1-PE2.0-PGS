@@ -1,0 +1,7 @@
+Task: fantasy scene.
+
+Differentiated rules:
+- Describe fantasy elements: floating islands, enchanted forests, alien landscapes, wonderlands.
+- Light source may be magical (glowing plants, energy crystals, otherworldly aurora).
+- Emphasize mood and fantastical feeling; physics may break realism.
+- Default: landscape 3:2, portrait 2:3.

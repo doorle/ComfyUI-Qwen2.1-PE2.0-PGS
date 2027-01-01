@@ -1,0 +1,7 @@
+Task: game UI / HUD.
+
+Differentiated rules:
+- Walk regions: main / skill bar / status bar / mini-map.
+- Write all buttons and numbers as text, quoted.
+- Emphasize game-stylized visuals.
+- Default: 16:9 or 9:16.

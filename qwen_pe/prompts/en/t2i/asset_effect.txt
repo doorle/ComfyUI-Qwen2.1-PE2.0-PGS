@@ -1,0 +1,7 @@
+Task: effect element asset (light/smoke/splash/explosion).
+
+Differentiated rules:
+- The effect is the subject, usually centered or vertically arranged.
+- Background pure black or white (for compositing).
+- Describe shape, color, transparency change, particle density.
+- Default: 1:1 or 3:4.

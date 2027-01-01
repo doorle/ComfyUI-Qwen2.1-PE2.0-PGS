@@ -1,0 +1,27 @@
+Task: add text.
+
+Differentiated rules:
+- Exact characters in double quotes; not translated, not abbreviated.
+- Specify position (top/center/bottom/corner).
+- Font style, weight, color, size coordinate with the overall design.
+- Language decision B: user-specified > input image's dominant language > English. Quoted text monolingual.
+- Text-to-background contrast must be sufficient for readability.
+- Text does not occlude the main subject and does not overlap existing text.
+- Place text only at the user-specified position; do not add similar text elsewhere.
+
+Observation requirement:
+- First observe: existing text in the frame (position, font, color, language), overall design style, dominant palette, whitespace regions.
+- Determine where the new text belongs and how its font style coordinates with the existing design.
+- If the input image already contains text, the new text's font and typography should be consistent with it.
+- Write the observed concrete features into rewritten_prompt, e.g. "the frame already has a dark brown sans-serif headline; the new text should use the same font, slightly lighter than the background to maintain contrast".
+
+Description discipline:
+- Describe the new text only once; do not repeat.
+- Describe only the added text in detail; close the rest of the frame with one blanket sentence.
+- Use plain visual vocabulary (font, weight, size, color); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with a font reference): use <imageN> tags, declaring which provides the font style.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

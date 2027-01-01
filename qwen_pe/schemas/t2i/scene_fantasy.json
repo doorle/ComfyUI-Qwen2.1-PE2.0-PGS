@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "rewritten_prompt": {
+      "type": "string",
+      "minLength": 100
+    },
+    "wh_ratio": {
+      "type": "string",
+      "enum": [
+        "3:2",
+        "2:3",
+        "16:9",
+        "2:1"
+      ]
+    }
+  },
+  "required": [
+    "rewritten_prompt",
+    "wh_ratio"
+  ],
+  "additionalProperties": false
+}

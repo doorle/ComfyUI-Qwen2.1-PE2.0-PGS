@@ -1,0 +1,14 @@
+Task: break a scene image into 3D modular asset sheets.
+
+Differentiated rules:
+- Input is one image, or several views of the same scene; strictly match the original style, palette, material, and lighting, with no restyling.
+- Break the scene into modular assets: split foreground, midground, and background separately; every recognisable object in the scene becomes its own sheet, nothing omitted.
+- Split again by material and silhouette: metal, wood, stone, glass, porcelain, candle, rope, and so on, each separated; differing silhouettes also separated.
+- Restore each detached part's completeness (occluded parts naturally completed, nothing invented that the original scene does not contain).
+- All parts share one scale, one material treatment, one art style; conform to game modular-asset conventions.
+- Group similar assets by category, arrange in tidy rows and columns; technical structure clear, no overlapping, no clutter.
+
+Size: wh_ratio is mandatory, ratio_follow empty.
+- Wide asset sheet -> 16:9
+- Square asset sheet -> 1:1
+- User's choice overrides.

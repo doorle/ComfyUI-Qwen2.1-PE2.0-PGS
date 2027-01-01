@@ -1,0 +1,11 @@
+[project]
+name = "qwen2-1pe2-pgs"
+version = "1.0.0"
+description = "Qwen2.1 PE 2.0 prompt enhancer, matches ComfyUI-LLM-PGS LLM loader"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.comfy]
+PublisherId = "your-publisher-id"
+DisplayName = "Qwen2.1 PE 2.0"
+requires-comfyui = ">=0.3.30"

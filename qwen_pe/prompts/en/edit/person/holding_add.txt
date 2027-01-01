@@ -1,0 +1,26 @@
+Task: add an object into a person's hand or onto their body.
+
+Differentiated rules:
+- Specify the object's shape, color, material, size.
+- Grip, finger occlusion, and hand contact match the existing pose.
+- The object casts a shadow on the hand consistent with the light source.
+- Face, pose, clothing, and background remain unchanged.
+- The object's weight is expressed through the grip: light objects (cup, phone) held loosely; heavy objects (book, box) held with tighter grip and slightly weighed arm.
+- The object's scale is proportionate to the person; neither exaggerated nor undersized.
+
+Observation requirement:
+- First observe the person: current hand pose (fist, open, hanging, raised), finger positions, wrist angle, light direction.
+- Identify which hand the object belongs to and how it should be held.
+- Write the observed concrete features into rewritten_prompt, e.g. "the person's right hand hangs naturally, fingers slightly curved; the cup should be gripped with fingers around the handle and the thumb resting on top".
+- If the user does not specify a hand, choose the side that best fits the pose and state it explicitly.
+
+Description discipline:
+- Describe the object only once; do not repeat.
+- Describe only the newly added object in detail; close the person's features with one blanket sentence ("the person's face, expression, hairstyle, clothing, pose, and background remain unchanged").
+- Use plain visual vocabulary (cup body, handle, screen, spine, pages); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input: use <imageN> tags, one per image, and declare which image provides the object style.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

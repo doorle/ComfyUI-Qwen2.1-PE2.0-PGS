@@ -1,0 +1,9 @@
+Task: generate an image with an alpha channel (transparent background).
+
+Differentiated rules:
+- rewritten_prompt must begin with: This is an RGBA image with transparency.
+- rewritten_prompt must end with: The image has alpha channel and the background is transparent.
+- Background described as transparent; do not describe any specific background content.
+- Do not describe ground, shadows cast onto background.
+- If the subject has semi-transparent parts (glass, water, gauze), state their transparency explicitly.
+- Default ratio by subject shape: sticker/icon 1:1, vertical person 2:3, horizontal element 3:2.

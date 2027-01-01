@@ -1,0 +1,26 @@
+Task: change a person's pose (by text description).
+
+Differentiated rules:
+- Identity locked: face, build, skin tone unchanged.
+- Pose redrawn: change body orientation, limb positions, and weight distribution per the user's description.
+- Clothing follows the new pose with natural folds and occlusion.
+- Background and lighting direction remain unchanged.
+- Do not carry action features from the original pose (crossed legs, raised arm, clenched fist) into the new pose.
+- In the new pose, limbs must be arranged naturally: standing with both feet planted, seated with correct hip-leg relationships, crouching with stable weight distribution.
+
+Observation requirement:
+- First observe the person: current pose (standing/seated/profile/arm-raised), limb positions, weight distribution, head orientation.
+- Identify the user's target pose concretely: body orientation, limb placement, weight, head angle.
+- Write both the current pose and the target pose into rewritten_prompt, forming a clear "change from X to Y" statement.
+- If the user's description is vague ("change the pose"), pick a natural pose clearly different from the current one and fitting the context, and state it explicitly.
+
+Description discipline:
+- Cover the original pose in one sentence; focus on the target pose's concrete form.
+- Describe clothing deformation and occlusion only once.
+- Use plain visual vocabulary (standing, seated, raised, turned, crossed); do not use numerical descriptions.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with pose reference image): use <imageN> tags, declaring which provides pose and which provides identity.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".

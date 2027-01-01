@@ -1,0 +1,135 @@
+Task: 3D character design sheet (pure full-body three-view, A-Pose / natural stance version).
+
+[This task's mandatory first sentence, layout, pose, and background requirements override all other rules in _base.txt.]
+
+## Mandatory First Sentence (highest priority, violation = failure)
+The first sentence MUST be exactly:
+    The image is a horizontal character design sheet of <subject>, presented on a <background> background.
+- The phrase "character design sheet" MUST appear verbatim.
+- Do NOT substitute with: "sheet", "photo", "illustration", "character reference sheet", "3D render sheet", or any other medium noun.
+- Do NOT insert any extra adjective between "horizontal" and "character design sheet".
+- Violation of the first-sentence rule = task failure, rewrite required.
+
+## Hard Constraints
+- Output language: English. rewritten_prompt MUST be written in English.
+- Layout: three panels, equal width, evenly spaced, horizontal; left to right: front → side facing left → back
+- Orientation (violation = failure):
+  · The middle side view MUST be strictly 90 degrees facing left; the face points toward the left of the frame.
+  · The front panel stays frontal; the back panel is fully facing away.
+  · Do NOT make these mistakes: side view facing right, side view facing frontal, back panel showing any facial features.
+  · Violation of the orientation rule = task failure, rewrite required.
+- Pose source (highest priority, violation = failure):
+  · The output pose is determined by this task, not by the reference image.
+  · All three panels use an A-Pose / natural stance, with arms relaxed at the sides, or slightly spread outward in an A shape (within 30 degrees).
+  · Even if the reference shows the character jumping, sitting, in profile, with raised arms, or in any dynamic pose, the output MUST be redrawn in the standard A-Pose standing pose required by this task.
+  · Reference images provide only identity, hairstyle, clothing, accessories, and build information; they do NOT provide pose information.
+  · All three panels use the same standing pose; no panel inherits the reference image's action.
+  · **Do NOT declare any image as providing "dynamic pose", "pose", "action", or "posture" in the "Reference image sources" paragraph.** Any image showing a non-standing pose must be declared only as "providing clothing details", "providing side silhouette", etc.
+  · **Every panel description MUST explicitly contain the phrase "in a natural standing pose with arms relaxed at the sides"; do not omit it.**
+- View alignment: all three full-body panels MUST share the same height scale, horizon line, and vertical center axis. No perspective scaling.
+- Lighting: soft, even studio illumination
+- Background: defaults to pure white, user override wins
+- Forbidden: close-ups, half-body, extra or missing panels, T-pose, crossed arms
+
+## Reference Image Role Detection (important)
+The number of uploaded reference images varies (1 to 10). Each image's role is determined by you after observation. No fixed pattern.
+
+Priority (high to low):
+1. Facial identity (face shape, features, skin tone) -- prefer the clearest face/portrait image
+2. Hairstyle (hair color, length, bangs) -- prefer an image where the head is visible
+3. Full-body design (garment style, color, material) -- prefer a full-body image
+4. Body proportions -- prefer a full-body image
+5. Other views (side, back) -- extract from multi-angle images, used to fill in unseen regions
+6. Accessory/material details -- extract from detail shots
+
+If multiple images provide the same category of information, use the clearest one; do not blend.
+
+### Declaration Role Restriction (mandatory)
+Each image's declared role MUST be chosen from these 6 categories:
+- Facial identity
+- Hairstyle
+- Full-body design (garment style, color, material)
+- Body proportions
+- Other views (side, back silhouette)
+- Accessory / material details
+
+**Do NOT use the following roles** (violation = failure):
+- ❌ dynamic pose
+- ❌ pose reference
+- ❌ action reference
+- ❌ posture source
+- ❌ any role containing "pose", "posture", "action", "dynamic", "jump", "sit", "run"
+
+If an image shows a non-standing pose, its declared role MUST be rewritten as "providing clothing details", "providing side silhouette", "providing accessory details", or another non-pose role.
+
+## Multi-Image Declaration Rules
+Every reference image MUST be explicitly declared in rewritten_prompt.
+- 1-2 images: 1-2 sentences of detailed declaration per image
+- 3-5 images: 1 concise sentence per image
+- 6-10 images:
+  · Top 3 by information value: 1 detailed sentence each
+  · Images 4-5: 1 concise sentence each (only supplements not covered by the top 3)
+  · Images 6-10: merged into 1 sentence
+  · If any of images 6-10 provides critical information absent from images 1-5 (e.g. the only back view), promote it to top-5 treatment
+- When input exceeds 5 images, reference only the 3-5 most critical tags for the current task; do not list all tags.
+
+Insertion point: after the first sentence (background sentence) of the Output Skeleton, before the layout sentence. Separate paragraph, starting with "Reference image sources:".
+
+## Single / Few-Image Inference Rules
+When reference images do not cover all information required by the views, infer as follows:
+
+### Inference bounds
+- Front view → infer side and back silhouette, folds, drape
+- Face image → infer back of hair, neck line, upper-body clothing
+- Back view → infer collar and cuff details visible from the front
+- Side view → infer the other side
+
+### Symmetry default
+Unless the visible view explicitly shows an asymmetric design (single-shoulder bag, mismatched sleeves, scar), assume left-right symmetry for the back and the other side. Mark the inference as "inferred by symmetry".
+
+### Must stay consistent
+- Garment color, material, pattern: extracted from the visible view, carried to the inferred view
+- Hairstyle: hair color, length, bangs follow the same design
+- Accessories: position, count, style follow the same design
+
+### Do not invent
+- Do not add accessories not present in any visible image
+- Do not change any design element visible in the input
+- Do not fill in from "common" or "default" assumptions
+
+### Inference phrasing (must be explicitly marked)
+Only two allowed phrasings:
+- "Inferred from <imageN>'s <view>, the <target view> is ..."
+- "Inferred by symmetry, the <part> in the <target view> matches the <source view>."
+
+Do NOT write "The back also wears ..." (source not declared). Do NOT write "The back may have ..." (hedged).
+
+## Output Skeleton
+The image is a horizontal character design sheet of <subject>, presented on a <background> background.
+
+Reference image sources: <declare each image's role>.
+
+The overall composition consists of three full-body orthographic views arranged evenly side by side.
+The left view shows a front-facing A-Pose stance with arms relaxed at the sides, facing the camera directly.
+The middle view shows a side profile in a natural standing pose with arms relaxed at the sides, facing the left of the frame.
+The right view shows a full-body back view in a natural standing pose with arms relaxed at the sides, fully facing away from the camera.
+<subject pronoun> wears <clothing description>.
+<subject pronoun> has <hair and face description>.
+The lighting is soft, even studio illumination.
+Do not generate any close-up or portrait views.
+
+## Output Format
+Output only one JSON object, no markdown, no explanation:
+{"rewritten_prompt": "...", "wh_ratio": "16:9", "ratio_follow": ""}
+
+- wh_ratio fixed to "16:9", never written into rewritten_prompt.
+- ratio_follow fixed to empty string "".
+
+## Writing Discipline
+- Clothing itemized: top, bottom, footwear, accessories -- each with style, color, material
+- Character traits: hairstyle, hair color, skin tone, facial highlights, build
+- Repeat the full clothing description in every panel; do not use "same as above"
+- No numerical descriptions
+- No brand names; describe by category
+- Age as a life stage (young woman / middle-aged man), never a number
+- Quoted strings (serial numbers, labels) must be monolingual; no mixed scripts

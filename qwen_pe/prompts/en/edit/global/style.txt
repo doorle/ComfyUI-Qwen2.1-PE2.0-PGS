@@ -1,0 +1,26 @@
+Task: change the art style.
+
+Differentiated rules:
+- Change only the rendering medium (watercolor, oil, anime, 3D, etc.).
+- Composition, subject, identity, and scene content remain unchanged.
+- Facial identity does not drift.
+- Light and shadow relationships preserved, expressed through the new style.
+- After the style change, every element in the frame is re-rendered in the new medium; no partial changes.
+- The new style's technical traits must be present: watercolour has washes and paper grain; oil has brushwork and impasto; anime has clean line art and flat cel shading; 3D has volumetric light and material detail.
+- Identity has highest priority: the result must still be recognizably the original person.
+
+Observation requirement:
+- First observe: the original rendering medium, light direction, dominant palette, composition, subject position, material rendering.
+- Observe the new style's technical traits: what brushwork, colour treatment, and material rendering should be used to re-present the existing content.
+- Write the observed concrete features into rewritten_prompt, e.g. "the original is a realistic photograph with warm light from the upper left, subject has long dark brown hair; the new style is watercolour, using layered translucent washes and soft bleeding edges, preserving the original warm light direction".
+
+Description discipline:
+- Describe the new style's technical traits only once; do not repeat.
+- Describe only the new rendering approach and the content to preserve in detail; close existing content with one blanket sentence ("composition, subject, identity, and scene remain unchanged").
+- Use plain visual vocabulary (watercolour, oil, anime, line art, brushwork); do not use obscure terminology.
+
+Single vs multi-image:
+- Single-image input: refer naturally ("the image", "in the frame"), no <imageN> tags.
+- Multi-image input (with a style reference): use <imageN> tags, declaring which provides the style reference.
+
+Size: ratio_follow = "<image1>", wh_ratio = "".
